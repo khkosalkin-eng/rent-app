@@ -17,3 +17,7 @@
 1. ក្នុង repo ចូល **Settings → Pages**។
 2. **Source** ជ្រើស **Deploy from a branch**។
 3. **Branch** ជ្រើស `main` និងថត `/docs` រួចចុច **Save**។
+
+## កំណែឧបករណ៍ច្រើន (`docs/app/`)
+
+កំណែ PWA ដំឡើងលើ Android / iPhone / កុំព្យូទ័រ។ បើកលីងពិសេស `…/app/#k=<កូដ>` ម្តងក្នុងឧបករណ៍នីមួយៗ ដើម្បីស៊ីងទិន្នន័យតាម Supabase (តារាង `rent_sync2`, អនុគមន៍ `rent2_get` / `rent2_put`)។ កូដមិនត្រូវបានរក្សាទុកក្នុង repo ឡើយ — មានតែ hash ក្នុងមូលដ្ឋានទិន្នន័យ។ iPhone៖ Safari → ចែករំលែក → បន្ថែមទៅអេក្រង់ដើម។

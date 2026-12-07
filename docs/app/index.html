@@ -192,8 +192,79 @@ function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS_KEY)||'null'
 const queues={};
 function enqueue(key,fn){const p=(queues[key]||Promise.resolve()).catch(()=>{}).then(fn);queues[key]=p;return p;}
 function onWriteErr(e){toast('រក្សាទុកមិនបាន៖ '+(e&&e.code==='invalid_argument'?'គ្មានសិទ្ធិកែប្រែទិន្នន័យ':'សូមព្យាយាមម្តងទៀត'),'bad');}
+/* ---- ស៊ីងឧបករណ៍ច្រើន (Supabase, ដោយលីងពិសេស #k=...) ---- */
+const SB_URL='https://wxpeboqrusgowpaukgol.supabase.co',SB_ANON='sb_publishable_44MdDPHNpET8hcY_xkY5uQ_lCWxm6OZ';
+const K_KEY='rent-sync-key',K_VER='rent-sync-ver',K_PEND='rent-sync-pend';
+let syncKey='',syncVer=null,pend={},syncState='off',syncBusy=false,syncAgain=false,syncTimer=null,seq=0;
+const lsGet=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
+const lsSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}};
+function savePend(){lsSet(K_PEND,Object.keys(pend).length?JSON.stringify(pend):null);}
+function markPend(col,id,val){pend[col+'/'+(id||'')]={col,id:id||null,val:val===undefined?null:val,del:val===undefined,n:++seq};savePend();scheduleSync();}
+function setSyncState(st){if(syncState===st)return;syncState=st;if(typeof renderChrome==='function')renderChrome();}
+async function rpc(fn,args){
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_ANON,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!r.ok)throw new Error('http '+r.status);return r.json();
+}
+const snapshot=()=>({settings:S.settings,houses:S.houses,rooms:S.rooms,tenants:S.tenants,bills:S.bills});
+function applyServer(d,keepLocalOnly){
+  const local={};COLS.forEach(c=>{local[c]=S[c];});
+  COLS.forEach(c=>{const m=Object.assign({},(d&&d[c])||{});if(keepLocalOnly)Object.keys(local[c]).forEach(id=>{if(!(id in m)){m[id]=local[c][id];markPendQuiet(c,id,m[id]);}});S[c]=m;});
+  if(d&&d.settings&&Object.keys(d.settings).length)S.settings=Object.assign(clean(DEF),d.settings);
+  Object.keys(pend).forEach(k=>{const o=pend[k];if(o.col==='settings'){S.settings=o.val;}else if(o.del){delete S[o.col][o.id];}else{S[o.col][o.id]=o.val;}});
+  persistLocal();
+}
+function markPendQuiet(col,id,val){pend[col+'/'+id]={col,id,val,del:false,n:++seq};savePend();}
+function scheduleSync(delay){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{syncNow();},delay==null?900:delay);}
+async function syncNow(){
+  if(!syncKey)return;
+  if(syncBusy){syncAgain=true;return;}
+  syncBusy=true;
+  try{
+    for(let round=0;round<4;round++){
+      const hasPend=Object.keys(pend).length>0,first=syncVer==null;
+      if(!hasPend&&!first){
+        const g=await rpc('rent2_get',{k:syncKey,known_version:syncVer});
+        if(g.error){setSyncState('badkey');return;}
+        if(g.same){setSyncState('ok');return;}
+        syncVer=g.version;lsSet(K_VER,String(syncVer));applyServer(g.data,false);scheduleRender();setSyncState('ok');return;
+      }
+      if(first){
+        const g=await rpc('rent2_get',{k:syncKey});
+        if(g.error){setSyncState('badkey');return;}
+        syncVer=g.version;lsSet(K_VER,String(syncVer));
+        applyServer(g.data,true);scheduleRender();
+        if(!Object.keys(pend).length)markPendQuiet('settings',null,S.settings);
+      }
+      const sent=Object.keys(pend).map(k=>[k,pend[k].n]);
+      const p=await rpc('rent2_put',{k:syncKey,base_version:syncVer,d:snapshot()});
+      if(p.error){setSyncState('badkey');return;}
+      if(p.conflict){syncVer=p.version;lsSet(K_VER,String(syncVer));applyServer(p.data,false);scheduleRender();continue;}
+      syncVer=p.version;lsSet(K_VER,String(syncVer));
+      sent.forEach(([k,n])=>{if(pend[k]&&pend[k].n===n)delete pend[k];});savePend();
+      if(!Object.keys(pend).length){setSyncState('ok');return;}
+    }
+    setSyncState('err');
+  }catch(e){setSyncState(navigator.onLine===false?'offline':'err');}
+  finally{syncBusy=false;if(syncAgain){syncAgain=false;scheduleSync(300);}}
+}
+function startSync(){
+  syncKey=lsGet(K_KEY);if(!syncKey)return;
+  syncVer=lsGet(K_VER)===''?null:Number(lsGet(K_VER));
+  try{pend=JSON.parse(lsGet(K_PEND)||'{}')||{};}catch(e){pend={};}
+  seq=Object.keys(pend).length;setSyncState('busy');
+  syncNow();
+  setInterval(()=>{if(document.visibilityState==='visible')syncNow();},15000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+  window.addEventListener('online',()=>syncNow());
+}
+function captureKey(){
+  const m=location.hash.match(/[#&]k=([\w\-]{20,200})/);
+  if(m){lsSet(K_KEY,m[1]);lsSet(K_VER,null);lsSet(K_PEND,null);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+}
+function syncLink(){return location.origin+location.pathname+'#k='+syncKey;}
 function saveDoc(col,id,data){
   if(col==='settings'){S.settings=data;}else{S[col][id]=data;}
+  if(syncKey&&backend==='local'){persistLocal();markPend(col,id,data);return Promise.resolve();}
   if(backend==='db'){
     const path=col==='settings'?'app/settings':col+'/'+id;
     const body=clean(data);
@@ -203,6 +274,7 @@ function saveDoc(col,id,data){
 }
 function delDoc(col,id){
   delete S[col][id];
+  if(syncKey&&backend==='local'){persistLocal();markPend(col,id,undefined);return Promise.resolve();}
   if(backend==='db'){const path=col+'/'+id;return enqueue(path,()=>dbh.doc(path).delete()).catch(onWriteErr);}
   persistLocal();return Promise.resolve();
 }
@@ -226,7 +298,7 @@ async function init(){
   let db=null;
   try{const c=await getClaude();db=c?await c.use('db'):null;}catch(e){db=null;}
   if(db){backend='db';dbh=db;renderChrome();subscribeAll();}
-  else{backend='local';loadLocal();ready=true;pickStartTab();render();}
+  else{backend='local';captureKey();loadLocal();ready=true;pickStartTab();render();startSync();}
 }
 
 /* ================= ជំនួយទិន្នន័យ ================= */
@@ -316,7 +388,7 @@ function buildNav(){$('#nav').innerHTML=NAV.map(n=>'<button data-tab="'+n[0]+'">
 function renderChrome(){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   const el=$('#sync');
-  el.textContent=backend==='loading'?'កំពុងភ្ជាប់…':backend==='db'?(netNote?'ភ្ជាប់មិនបាន — ទិន្នន័យអាចមិនទាន់សម័យ':'រក្សាទុកក្នុងគណនី'):'រក្សាទុកតែក្នុង browser នេះ';
+  el.textContent=backend==='loading'?'កំពុងភ្ជាប់…':backend==='db'?(netNote?'ភ្ជាប់មិនបាន — ទិន្នន័យអាចមិនទាន់សម័យ':'រក្សាទុកក្នុងគណនី'):(syncKey?({ok:'☁ ស៊ីងជាមួយ Cloud រួចរាល់',busy:'☁ កំពុងស៊ីង…',offline:'☁ គ្មានអ៊ីនធឺណិត — នឹងស៊ីងពេលមាន',err:'☁ ស៊ីងមិនបាន — នឹងព្យាយាមម្តងទៀត',badkey:'☁ លីងស៊ីងមិនត្រឹមត្រូវ',off:'☁ …'}[syncState]||'☁'):'រក្សាទុកតែក្នុង browser នេះ');
 }
 let rafPending=false,dirty=false;
 const typing=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName);};
@@ -556,7 +628,8 @@ VIEWS.settings=function(){
   +'<div class="card"><b>ការទូទាត់លើវិក្កយបត្រ</b><label class="f" style="margin-top:8px"><span>ព័ត៌មានទូទាត់ (ឧ. ឈ្មោះគណនី លេខគណនីធនាគារ)</span><textarea data-s="payNote" rows="3">'+esc(s.payNote)+'</textarea></label>'
   +'<div class="row" style="margin-bottom:8px">'+(/^data:image\//.test(s.qr||'')?'<img src="'+esc(s.qr)+'" alt="QR" style="width:84px;height:84px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff"><button class="btn sm danger" data-act="qr-del">លុប QR</button>':'<span class="muted sm">មិនទាន់មានរូប QR (KHQR / ធនាគារ)</span>')+'<label class="btn sm" style="cursor:pointer">ដាក់រូប QR<input type="file" id="qrfile" accept="image/*" hidden></label></div>'
   +I('សារខាងក្រោមវិក្កយបត្រ','footer')+'</div>'
-  +'<div class="card"><b>ទិន្នន័យ</b><div class="muted sm" style="margin:4px 0 8px">'+(backend==='db'?'ទិន្នន័យរក្សាទុកក្នុងគណនី Claude របស់អ្នក ហើយមើលបានពីទូរសព្ទ និងកុំព្យូទ័រ ពេលចូលគណនីដូចគ្នា។':'ទិន្នន័យនេះរក្សាទុកតែក្នុង browser នេះប៉ុណ្ណោះ។ សូមទាញយកការបម្រុងទុកជាប្រចាំ។')+'</div>'
+  +'<div class="card"><b>ទិន្នន័យ</b><div class="muted sm" style="margin:4px 0 8px">'+(backend==='db'?'ទិន្នន័យរក្សាទុកក្នុងគណនី Claude របស់អ្នក ហើយមើលបានពីទូរសព្ទ និងកុំព្យូទ័រ ពេលចូលគណនីដូចគ្នា។':syncKey?'ទិន្នន័យស៊ីងជាមួយ Cloud ដូចគ្នាលើគ្រប់ឧបករណ៍ដែលបានបើកលីងពិសេស។ ក៏រក្សាទុកក្នុងឧបករណ៍នេះសម្រាប់ប្រើពេលគ្មានអ៊ីនធឺណិតដែរ។':'ទិន្នន័យនេះរក្សាទុកតែក្នុង browser នេះប៉ុណ្ណោះ។ សូមទាញយកការបម្រុងទុកជាប្រចាំ ឬបើកលីងស៊ីងពិសេសដើម្បីប្រើរួមគ្នាលើឧបករណ៍ច្រើន។')+'</div>'
+  +(backend==='db'?'':syncKey?'<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="sync-copy">ចម្លងលីងសម្រាប់ឧបករណ៍ផ្សេង</button><button class="btn sm" data-act="sync-now">ស៊ីងឥឡូវ</button><button class="btn sm danger" data-act="sync-off">ផ្តាច់ឧបករណ៍នេះ</button></div><div class="muted sm" style="margin-bottom:8px">⚠ អ្នកមានលីងនេះ អាចមើល និងកែទិន្នន័យបាន។ កុំផ្ញើទៅអ្នកដទៃ។</div>':'<div class="row" style="margin-bottom:8px"><input id="synckey" placeholder="បិទភ្ជាប់លីងស៊ីងពិសេស (មាន #k=…)" style="flex:1"><button class="btn sm pri" data-act="sync-on">ភ្ជាប់</button></div>')
   +'<div class="muted sm" style="margin-bottom:8px">បម្រុងទុកចុងក្រោយ៖ '+(lastBackup()?fmtDate(lastBackup()):'មិនទាន់ធ្លាប់')+' · គួរបម្រុងទុកយ៉ាងហោចណាស់ម្តងក្នុងមួយសប្តាហ៍</div>'
   +'<div class="row"><button class="btn sm" data-act="export">ទាញយកការបម្រុងទុក (JSON)</button><label class="btn sm" style="cursor:pointer">នាំចូលពី JSON<input type="file" id="impfile" accept=".json,application/json" hidden></label></div></div>'
   +'<div class="card"><div class="row"><div class="sp"><b>សំឡេងពេលចុច</b><div class="muted sm">លឺសំឡេងខ្លីៗពេលចុចប៊ូតុង</div></div><button class="btn sm" data-act="sound-toggle">'+(soundOn()?'បើក ✓':'បិទ')+'</button></div></div>'
@@ -734,7 +807,11 @@ const ACT={
   'print-done':()=>{const bs=sortBills(billsOf(curMonth).filter(b=>!houseFilter||b.houseId===houseFilter).filter(b=>!calc(b).warns.length));if(!bs.length){toast('មិនទាន់មានវិក្កយបត្រដែលបំពេញរួចទេ','bad');return;}Object.keys(pendingSave).forEach(flushSave);downloadPdf(bs,'Invoices-'+curMonth+'-ready.pdf');},
   'bill-save':(d,el)=>{const id=el.closest('.bill').dataset.id;flushSave(id);toast('បានរក្សាទុករួចរាល់ ✓','ok',1400);setTimeout(()=>{if(openBill===id){openBill=null;render();}},700);},
   'save-bills':()=>{Object.keys(pendingSave).forEach(flushSave);toast('បានរក្សាទុករួចរាល់','ok');},
-  'goto':d=>{tab=d.tab;render();window.scrollTo(0,0);},'export':()=>exportJson(),'go-bill':d=>{curMonth=d.m;tab='month';openBill=d.id;render();setTimeout(()=>{const el=document.querySelector('.bill.open');if(el)el.scrollIntoView({block:'center'});},50);}
+  'goto':d=>{tab=d.tab;render();window.scrollTo(0,0);},'export':()=>exportJson(),
+  'sync-copy':async()=>{const l=syncLink();try{await navigator.clipboard.writeText(l);toast('បានចម្លងលីង — ផ្ញើទៅឧបករណ៍ផ្សេងរបស់អ្នកផ្ទាល់','ok',4000);}catch(e){prompt('ចម្លងលីងនេះ៖',l);}},
+  'sync-now':()=>{toast('កំពុងស៊ីង…','',1200);syncNow();},
+  'sync-on':()=>{const v=(document.getElementById('synckey')||{}).value||'';const m=v.match(/k=([\w\-]{20,200})/)||v.trim().match(/^([\w\-]{20,200})$/);if(!m){toast('លីង ឬកូដមិនត្រឹមត្រូវ','bad');return;}lsSet(K_KEY,m[1]);lsSet(K_VER,null);lsSet(K_PEND,null);location.reload();},
+  'sync-off':()=>{if(!confirm('ផ្តាច់ឧបករណ៍នេះពី Cloud? ទិន្នន័យក្នុងឧបករណ៍នេះនៅដដែល ហើយលែងស៊ីងទៀត។'))return;lsSet(K_KEY,null);lsSet(K_VER,null);lsSet(K_PEND,null);location.reload();},'go-bill':d=>{curMonth=d.m;tab='month';openBill=d.id;render();setTimeout(()=>{const el=document.querySelector('.bill.open');if(el)el.scrollIntoView({block:'center'});},50);}
 };
 const app=$('#app');
 app.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;e.preventDefault();const fn=ACT[el.dataset.act];if(fn)fn(el.dataset,el);});

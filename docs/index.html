@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>គ្រប់គ្រងផ្ទះជួល</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#16212b;--muted:#5d6e7e;--line:#dde4ea;--brand:#0f766e;--bink:#fff;--soft:#e4f3f1;--ok:#15803d;--okbg:#dcfce7;--warn:#a16207;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--sh:0 1px 2px rgba(15,30,45,.06),0 4px 14px rgba(15,30,45,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e161d;--card:#16212b;--ink:#e8eef3;--muted:#9aabba;--line:#27363f;--brand:#2dd4bf;--bink:#042320;--soft:#10302d;--ok:#4ade80;--okbg:#10301b;--warn:#fbbf24;--warnbg:#34280a;--bad:#f87171;--badbg:#391616;--sh:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans Khmer","Khmer OS",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>if(/\.github\.io$/i.test(location.hostname)||/[?&]gh=1(&|$)/.test(location.search)){var _l=document.createElement('link');_l.rel='manifest';_l.href='manifest.webmanifest';document.head.appendChild(_l);var _i=document.createElement('link');_i.rel='apple-touch-icon';_i.href='icon-192.png';document.head.appendChild(_i);var _m=document.createElement('meta');_m.name='theme-color';_m.content='#0f766e';document.head.appendChild(_m);}</script>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:10px}
+.top b{font-size:17px}.top small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--bink);display:grid;place-items:center}
+.logo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex}
+nav button{flex:1;border:0;background:none;padding:6px 2px 7px;color:var(--muted);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;line-height:1.5}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--brand);font-weight:700}
+main{padding:14px 14px 96px;max-width:1040px;margin:0 auto}
+@media (min-width:860px){body{padding-left:190px}nav{top:0;bottom:0;right:auto;width:190px;flex-direction:column;padding-top:64px;border-top:0;border-right:1px solid var(--line)}nav button{flex:none;flex-direction:row;gap:10px;padding:10px 18px;font-size:14.5px}nav button.on{background:var(--soft)}main{padding-bottom:40px}}
+h2{font-size:18px;margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start}
+.cards .card{margin:0}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--bink);font-weight:600}
+.btn.sm{min-height:36px;padding:3px 11px;font-size:13.5px}
+.btn.danger{color:var(--bad);border-color:currentColor}
+.busy .btn{pointer-events:none;opacity:.55}
+.badge{display:inline-block;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--soft);color:var(--brand);white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.mut{background:var(--line);color:var(--muted)}
+.muted{color:var(--muted)}.sm{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1;min-width:0}
+.empty{text-align:center;color:var(--muted);padding:26px 12px}
+.f{display:block;margin-bottom:10px}.f>span{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.f i{color:var(--bad);font-style:normal}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:42px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rm{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);margin-top:8px}
+.rm b{min-width:52px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 10px;padding:8px 12px;border-radius:12px;background:var(--soft)}.grp .gt{display:block;font-size:16px;font-weight:700;color:var(--brand)}.gtog{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}.gtog[aria-expanded=true] .chev{transform:rotate(180deg)}.gtog .chev{color:var(--brand)}.grp+.cards,.grp+.card{margin-top:0}body.setup nav{display:none}@media (min-width:860px){body.setup{padding-left:0}}.steps{margin:0 0 12px;padding-left:22px}.steps li{margin-bottom:6px}.note.ok{background:var(--okbg);color:var(--ok)}.sub{margin:14px 0 8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.sum small{display:block;color:var(--muted);font-size:12px;line-height:1.5}.sum b{font-size:16px}
+.mt{background:var(--bg);border-radius:10px;padding:10px;margin-top:10px}
+.mt h4{margin:0 0 6px;font-size:14px}
+.mt .f{margin-bottom:4px}
+.calc{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-top:6px;color:var(--muted);flex-wrap:wrap}.calc b{color:var(--ink)}
+.svc{display:grid;grid-template-columns:1fr 104px 40px;gap:6px;margin-bottom:6px}
+.svc .btn{padding:0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:2px solid var(--line);font-size:16px}
+.tot b{font-size:22px;color:var(--brand)}
+.wn{color:var(--warn);font-size:12.5px;min-height:0}
+.bill{scroll-margin-top:70px}
+.bhead{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.bhead .tt{text-align:right;white-space:nowrap}
+.bhead .tt b{font-size:16px}
+.chev{color:var(--muted);font-size:14px;width:16px;text-align:center}
+.bhead[aria-expanded=true] .chev{transform:rotate(180deg)}
+.bill.open{border-color:var(--brand)}
+details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.mback{position:fixed;inset:0;background:rgba(8,16,24,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+@media (min-width:600px){.mback{align-items:center}.modal{border-radius:18px}}
+.modal h3{margin:0 0 12px;font-size:18px}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+#viewer{position:fixed;inset:0;z-index:60;background:var(--line);display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.vbar #vtitle{order:5;flex:1 0 100%;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.vbar .sp{flex:1}
+.vbody{flex:1;overflow:auto;padding:12px}
+.vbox{margin:0 auto;overflow:hidden;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.25)}
+#stage{position:fixed;left:-10000px;top:0;width:794px;height:1123px;pointer-events:none}
+#toasts{position:fixed;left:0;right:0;bottom:84px;z-index:90;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 12px}
+.toast{background:#16212b;color:#fff;padding:8px 16px;border-radius:12px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:520px}
+.toast.ok{background:#15803d}.toast.bad{background:#b91c1c}
+@media (min-width:860px){#toasts{bottom:24px}}
+</style>
+<style>
+/* ===== វិក្កយបត្រ A4 (794 x 1123 px) — ពណ៌ថេរ មិនប្រែតាមរបៀបងងឹត ===== */
+.sheet{width:794px;height:1123px;background:#fff;color:#111;padding:40px 46px 32px;display:flex;flex-direction:column;position:relative;overflow:hidden;font:14px/1.7 "Noto Sans Khmer","Khmer OS",sans-serif;transform-origin:top left}
+.sheet *{box-sizing:border-box}
+.sheet .ih{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #0f766e;padding-bottom:12px}
+.sheet .ln{font-size:22px;font-weight:700;color:#0f766e;line-height:1.7}
+.sheet .ttl{font-size:30px;font-weight:700;color:#0f766e;text-align:right;line-height:1.5;white-space:nowrap}
+.sheet .ir{text-align:right;font-size:13px;white-space:nowrap}
+.sheet .en{color:#667;font-size:12px;font-weight:400}
+.sheet .info{display:grid;grid-template-columns:1.25fr 1.35fr 1fr;gap:14px;margin:14px 0 14px}
+.sheet .info h6{margin:0;font-size:12px;color:#0f766e;font-weight:600;line-height:1.6}
+.sheet .info .v{font-size:14px;line-height:1.6;white-space:nowrap}
+.sheet table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.sheet th{background:#0f766e;color:#fff;text-align:left;padding:6px 8px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.sheet td{padding:6px 8px;border-bottom:1px solid #d6e0e6;vertical-align:top;white-space:nowrap;overflow:hidden}
+.sheet .r{text-align:right}
+.sheet .sub{font-size:11.5px;color:#667;line-height:1.5}
+.sheet .tb{margin-left:auto;margin-top:12px;width:340px;border:2px solid #0f766e;border-radius:10px;padding:8px 14px;background:#f1f9f8}
+.sheet .tl{font-size:13px;color:#0f766e;font-weight:600;white-space:nowrap}
+.sheet .tv{font-size:28px;font-weight:700;color:#0f766e;text-align:right;line-height:1.5;white-space:nowrap}
+.sheet .tr{font-size:12.5px;text-align:right;color:#444;white-space:nowrap}
+.sheet .mid{flex:1}
+.sheet .pay{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;border-top:1px dashed #9ab;padding-top:10px}
+.sheet .pay .pt{font-size:12.5px;line-height:1.7;white-space:pre-line}
+.sheet .pay img{width:118px;height:118px;object-fit:contain;border:1px solid #cdd}
+.sheet .sign{display:flex;justify-content:space-between;gap:40px;margin-top:14px;font-size:13px;text-align:center}
+.sheet .sign div{flex:1;border-top:1px solid #333;padding-top:4px;margin-top:46px;white-space:nowrap}
+.sheet .foot{text-align:center;font-size:12px;color:#556;margin-top:10px;white-space:nowrap}
+.sheet .totrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.sheet .totrow .tb{margin:0}
+.sheet .stamp{border:5px solid #15803d;color:#15803d;font-weight:700;font-size:30px;padding:0 22px;border-radius:10px;transform:rotate(-8deg);opacity:.8;line-height:1.6;white-space:nowrap}
+</style>
+
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></div>
+  <div><b>គ្រប់គ្រងផ្ទះជួល</b><small id="sync">កំពុងភ្ជាប់…</small></div>
+</header>
+<nav id="nav" aria-label="ម៉ឺនុយ"></nav>
+<main id="app"></main>
+<div id="modalRoot"></div>
+<div id="viewer" hidden>
+  <div class="vbar">
+    <button class="btn sm" data-v="close">✕ បិទ</button>
+    <span class="sp"></span>
+    <button class="btn sm" data-v="png">រូបភាព PNG</button>
+    <button class="btn sm pri" data-v="pdf">ទាញយក PDF</button>
+    <b id="vtitle"></b>
+  </div>
+  <div class="vbody" id="vbody"><div class="vbox" id="vbox"><div id="vsheet"></div></div></div>
+</div>
+<div id="stage" aria-hidden="true"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+(function(){
+'use strict';
+/* ================= ឧបករណ៍ជំនួយ ================= */
+const KM_MONTHS=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0;};
+const pad=n=>String(n).padStart(2,'0');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+const isoOf=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+const monthLabel=m=>{const p=m.split('-');return 'ខែ'+KM_MONTHS[+p[1]-1]+' ឆ្នាំ '+p[0];};
+const addMonths=(m,k)=>{let p=m.split('-').map(Number),y=p[0],mm=p[1]+k-1;y+=Math.floor(mm/12);mm=((mm%12)+12)%12+1;return y+'-'+pad(mm);};
+const fmtDate=iso=>{if(!iso)return '—';const p=iso.split('-').map(Number);return p[2]+' ខែ'+KM_MONTHS[p[1]-1]+' ឆ្នាំ '+p[0];};
+const rc=()=>S.settings.rcur||'USD';
+const natural=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+const clean=o=>JSON.parse(JSON.stringify(o));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v);}
+const fmtNum=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:3});
+function rnd(x,cur){if(cur==='KHR')return Math.sign(x)*Math.round(Math.abs(x)+1e-9);return Math.sign(x)*Math.round(Math.abs(x)*100+1e-7)/100;}
+function money(n,cur){n=num(n);const neg=n<0?'-':'';const a=Math.abs(n);if(cur==='KHR')return neg+Math.round(a).toLocaleString('en-US')+' ៛';return neg+'$'+a.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function rateM(n,cur){n=num(n);if(cur==='KHR')return Math.round(n).toLocaleString('en-US')+' ៛';return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});}
+
+/* ================= ទិន្នន័យ និងការរក្សាទុក ================= */
+const DEF={landlord:'',address:'',phone:'',cur:'USD',rcur:'USD',ucur:'KHR',houseElecRate:0,rate:4100,elecRate:0,waterRate:0,dueDay:5,services:[],payNote:'',qr:'',footer:'សូមអរគុណ! សូមបង់ប្រាក់មុនកាលកំណត់។'};
+const COLS=['houses','rooms','tenants','bills'];
+const S={settings:clean(DEF),houses:{},rooms:{},tenants:{},bills:{}};
+let backend='loading',dbh=null,ready=false,netNote=false;
+const LS_KEY='rent-manager-v1';
+function persistLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(j){COLS.forEach(c=>{S[c]=j[c]||{};});S.settings=Object.assign(clean(DEF),j.settings||{});}}catch(e){}}
+const queues={};
+function enqueue(key,fn){const p=(queues[key]||Promise.resolve()).catch(()=>{}).then(fn);queues[key]=p;return p;}
+function onWriteErr(e){toast('រក្សាទុកមិនបាន៖ '+(e&&e.code==='invalid_argument'?'គ្មានសិទ្ធិកែប្រែទិន្នន័យ':'សូមព្យាយាមម្តងទៀត'),'bad');}
+function saveDoc(col,id,data){
+  if(col==='settings'){S.settings=data;}else{S[col][id]=data;}
+  if(backend==='gh'){ghQueue({t:'set',c:col,id:col==='settings'?null:id,d:clean(data)});return Promise.resolve();}
+  if(backend==='db'){
+    const path=col==='settings'?'app/settings':col+'/'+id;
+    const body=clean(data);
+    return enqueue(path,()=>dbh.doc(path).set(body)).catch(onWriteErr);
+  }
+  persistLocal();return Promise.resolve();
+}
+function delDoc(col,id){
+  delete S[col][id];
+  if(backend==='gh'){ghQueue({t:'del',c:col,id:id});return Promise.resolve();}
+  if(backend==='db'){const path=col+'/'+id;return enqueue(path,()=>dbh.doc(path).delete()).catch(onWriteErr);}
+  persistLocal();return Promise.resolve();
+}
+function applyRemote(col,val){
+  const cur=col==='settings'?S.settings:S[col];
+  if(stable(cur)===stable(val))return;
+  if(col==='settings')S.settings=val;else S[col]=val;
+  scheduleRender();
+}
+function subscribeAll(){
+  const got={};
+  const timer=setTimeout(()=>{if(!ready){ready=true;netNote=true;pickStartTab();render();}},10000);
+  const mark=k=>{got[k]=true;if(Object.keys(got).length>=5&&!ready){clearTimeout(timer);ready=true;netNote=false;pickStartTab();render();}else if(ready&&netNote){netNote=false;renderChrome();}};
+  const onErr=()=>{netNote=true;renderChrome();};
+  dbh.doc('app/settings').onSnapshot(snap=>{applyRemote('settings',Object.assign(clean(DEF),snap.exists?clean(snap.data()):{}));mark('settings');},onErr);
+  COLS.forEach(c=>{dbh.collection(c).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]=clean(d.data());});applyRemote(c,m);mark(c);},onErr);});
+}
+async function getClaude(){if(IS_GH)return null;for(let i=0;i<30;i++){if(window.claude&&window.claude.use)return window.claude;await sleep(100);}return null;}
+
+/* ---------- GitHub backend: ទិន្នន័យទាំងអស់ក្នុង data/data.json ---------- */
+const IS_GH=/\.github\.io$/i.test(location.hostname)||/[?&]gh=1(&|$)/.test(location.search);
+const SB_URL='https://wxpeboqrusgowpaukgol.supabase.co',SB_ANON='sb_publishable_44MdDPHNpET8hcY_xkY5uQ_lCWxm6OZ',RENT_REPO='rent-app';
+const BRIDGE=true;
+const GH_KEY='rent-gh-cfg-v1',GH_CACHE='rent-gh-cache-v1',GH_PEND='rent-gh-pending-v1',GH_PATH='data/data.json';
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
+const lsDel=k=>{try{localStorage.removeItem(k);}catch(e){}};
+const b64e=t=>{const by=new TextEncoder().encode(t);let bin='';for(let i=0;i<by.length;i+=8192)bin+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(bin);};
+const b64d=t=>{const bin=atob(String(t).replace(/\s/g,''));const by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);};
+const gh={cfg:null,sha:null,etag:null,pending:[],fl:0,flushing:false,timer:null,err:'',errMsg:'',started:false};
+const emptyData=()=>({settings:clean(DEF),houses:{},rooms:{},tenants:{},bills:{}});
+function normData(d){const o=emptyData();if(d&&typeof d==='object'){o.settings=Object.assign(clean(DEF),d.settings||{});COLS.forEach(c=>{o[c]=(d[c]&&typeof d[c]==='object')?d[c]:{};});}return o;}
+function ghReplay(base,ops){ops.forEach(op=>{if(op.c==='settings'){if(op.t==='set')base.settings=Object.assign(clean(DEF),op.d);}else{if(!base[op.c])base[op.c]={};if(op.t==='set')base[op.c][op.id]=op.d;else delete base[op.c][op.id];}});}
+function ghErr(kind,status,msg){const e=new Error(msg||kind);e.kind=kind;e.status=status;return e;}
+function ghFail(r){
+  if(r.status===401)return ghErr('auth',401,'bad token');
+  if(r.status===403)return ghErr(r.headers.get('X-RateLimit-Remaining')==='0'?'rate':'auth',403,'forbidden');
+  if(r.status===404)return ghErr('notfound',404,'not found');
+  return ghErr('http',r.status,'http '+r.status);
+}
+async function ghReq(path,opt){
+  opt=opt||{};let r;
+  try{r=await fetch('https://api.github.com'+path,{method:opt.method||'GET',cache:'no-store',headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+gh.cfg.token},opt.headers||{}),body:opt.body});}
+  catch(e){throw ghErr('net',0,'network');}
+  return r;
+}
+async function ghFileReq(opt){
+  opt=opt||{};
+  if(gh.cfg.key){
+    const rpc=async(fn,body)=>{
+      let r;try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',headers:{'apikey':SB_ANON,'Content-Type':'application/json'},body:JSON.stringify(body)});}
+      catch(e){throw ghErr('net',0,'network');}
+      if(!r.ok)throw ghErr('http',r.status,'rpc '+r.status);
+      return r.json();
+    };
+    const jr=(status,obj,hdr)=>new Response(obj==null?null:JSON.stringify(obj),{status:status,headers:Object.assign({'Content-Type':'application/json'},hdr||{})});
+    if(opt.method==='PUT'){
+      const b=JSON.parse(opt.body);
+      const j=await rpc('rent_put',{k:gh.cfg.key,base_version:Number(b.sha)||0,d:JSON.parse(b64d(b.content))});
+      if(j.error)return jr(401,{message:'bad key'});
+      if(j.conflict)return jr(409,{message:'conflict'});
+      return jr(200,{content:{sha:String(j.version)}});
+    }
+    const inm=String((opt.headers&&opt.headers['If-None-Match'])||'');
+    const kv=/^"?\d+"?$/.test(inm)?Number(inm.replace(/"/g,'')):null;
+    const j=await rpc('rent_get',{k:gh.cfg.key,known_version:kv});
+    if(j.error)return jr(401,{message:'bad key'});
+    const et='"'+j.version+'"';
+    if(j.same)return jr(304,null,{ETag:et});
+    return jr(200,{sha:String(j.version),content:b64e(JSON.stringify(j.data)),encoding:'base64'},{ETag:et});
+  }
+  return ghReq(ghUrl(),opt);
+}
+const ghUrl=()=>'/repos/'+gh.cfg.repo+'/contents/'+gh.cfg.path.split('/').map(encodeURIComponent).join('/');
+async function ghGet(cond){
+  const hdr={};if(cond&&gh.etag)hdr['If-None-Match']=gh.etag;
+  const r=await ghFileReq({headers:hdr});
+  if(r.status===304)return null;
+  if(r.status===404){if(!gh.cfg.key){const rr=await ghReq('/repos/'+gh.cfg.repo);if(!rr.ok)throw ghFail(rr);}return {data:null,sha:null,etag:null};}
+  if(!r.ok)throw ghFail(r);
+  const j=await r.json();
+  if(j.content==null||j.encoding!=='base64')throw ghErr('http',200,'unexpected response');
+  let data;try{data=JSON.parse(b64d(j.content)||'{}');}catch(e){throw ghErr('parse',200,'invalid json');}
+  return {data:data,sha:j.sha,etag:r.headers.get('ETag')};
+}
+function ghCache(){lsSet(GH_CACHE,{etag:gh.etag,sha:gh.sha,data:{settings:S.settings,houses:S.houses,rooms:S.rooms,tenants:S.tenants,bills:S.bills}});}
+function ghApply(d){
+  const n=normData(d);ghReplay(n,gh.pending);
+  let changed=false;
+  if(stable(S.settings)!==stable(n.settings)){S.settings=n.settings;changed=true;}
+  COLS.forEach(c=>{const v=n[c];if(c==='bills')Object.keys(pendingSave).forEach(id=>{if(S.bills[id])v[id]=S.bills[id];});if(stable(S[c])!==stable(v)){S[c]=v;changed=true;}});
+  ghCache();if(changed)scheduleRender();
+}
+function ghQueue(op){
+  for(let i=gh.pending.length-1;i>=gh.fl;i--){const q=gh.pending[i];if(q.c===op.c&&q.id===op.id)gh.pending.splice(i,1);}
+  gh.pending.push(op);lsSet(GH_PEND,gh.pending);ghCache();renderChrome();ghSchedule();
+}
+function ghSchedule(ms){clearTimeout(gh.timer);gh.timer=setTimeout(ghFlush,ms==null?1500:ms);}
+function ghHandle(e){
+  if(e.kind==='auth'||e.kind==='notfound'){gh.err='auth';gh.errMsg=gh.cfg&&gh.cfg.key?'លីងពិសេសមិនត្រឹមត្រូវ ឬត្រូវបានប្តូរ។ សូមបើកលីងពិសេសថ្មីពីម្ចាស់។':e.kind==='notfound'?'រក repo មិនឃើញ ឬ token មិនមានសិទ្ធិចូល repo នេះ។ សូមបង្កើត token ថ្មី។':'Token មិនត្រឹមត្រូវ ផុតកំណត់ ឬគ្មានសិទ្ធិ។ សូមបង្កើត token ថ្មី។';render();return;}
+  if(e.status===502&&gh.cfg&&gh.cfg.key)toast('ស្ពានទៅ GitHub មានបញ្ហា (token ផុតកំណត់?) សូមប្រាប់អ្នកគ្រប់គ្រង','bad',6000);
+  if(e.kind==='parse')toast('ឯកសារ data.json ខូច សូមពិនិត្យក្នុង GitHub','bad',6000);
+  netNote=true;renderChrome();
+}
+async function ghFlush(){
+  if(gh.flushing||!gh.cfg||gh.err==='auth'||!gh.pending.length)return;
+  gh.flushing=true;gh.fl=gh.pending.length;renderChrome();
+  let done=false,retry=false;
+  try{
+    for(let k=0;k<4&&!done;k++){
+      const n=gh.fl,ops=gh.pending.slice(0,n);
+      const cur=await ghGet(false);
+      const base=normData(cur.data);ghReplay(base,ops);
+      const body={message:'update data',content:b64e(JSON.stringify(base))};
+      if(cur.sha)body.sha=cur.sha;
+      const r=await ghFileReq({method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(r.ok){const j=await r.json();gh.sha=(j.content&&j.content.sha)||null;gh.etag=null;gh.pending.splice(0,n);gh.fl=0;lsSet(GH_PEND,gh.pending);gh.err='';netNote=false;ghApply(base);done=true;}
+      else if(r.status===409||r.status===422){continue;}
+      else throw ghFail(r);
+    }
+    if(!done)throw ghErr('conflict',409,'conflict');
+  }catch(e){gh.fl=0;ghHandle(e);retry=e.kind==='net'||e.kind==='http'||e.kind==='rate'||e.kind==='conflict';}
+  gh.flushing=false;gh.fl=0;renderChrome();
+  if(retry)ghSchedule(15000);else if(gh.pending.length&&gh.err!=='auth')ghSchedule(300);
+}
+async function ghSync(force){
+  if(!gh.cfg||gh.flushing||gh.err==='auth')return;
+  try{
+    const r=await ghGet(!force);netNote=false;
+    if(r){gh.sha=r.sha;gh.etag=r.etag;ghApply(r.data);}
+    if(!ready){ready=true;pickStartTab();render();}else renderChrome();
+  }catch(e){const was=ready;ready=true;ghHandle(e);if(!was&&gh.err!=='auth'){pickStartTab();render();}}
+}
+function ghStart(){
+  if(gh.started)return;gh.started=true;
+  setInterval(()=>{if(document.visibilityState==='visible'&&!typing()&&!gh.flushing&&!gh.pending.length)ghSync(false);},20000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(gh.pending.length)ghFlush();else ghSync(false);}});
+  window.addEventListener('online',()=>{if(gh.pending.length)ghFlush();else ghSync(false);});
+  if(IS_GH&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+const ghChip=()=>(gh.err||!gh.cfg)?'មិនទាន់ភ្ជាប់ GitHub':netNote?'ភ្ជាប់មិនបាន — ទិន្នន័យនឹងផ្ញើពេលមានអ៊ីនធឺណិត':(gh.flushing||gh.pending.length)?'កំពុងរក្សាទុកទៅ GitHub…':'រក្សាទុកទៅម៉ាស៊ីនមេ';
+function ghDefaultRepo(){const m=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split('/')[1];return m&&seg?m[1]+'/'+seg:'';}
+function ghTokenForm(){
+  const repo=(gh.cfg&&gh.cfg.repo)||ghDefaultRepo()||RENT_REPO,owner=repo.split('/')[0]||'',rn=repo.split('/')[1]||'repo';
+  const url='https://github.com/settings/personal-access-tokens/new?name=rent-manager&description=Rent+Manager+data&expires_in=365&contents=write'+(owner?'&target_name='+encodeURIComponent(owner):'');
+  return '<div class="muted sm" style="margin-bottom:10px">ទិន្នន័យទាំងអស់រក្សាទុកក្នុង repo របស់អ្នកនៅ GitHub។ ត្រូវភ្ជាប់ម្តងក្នុងទូរសព្ទ ឬកុំព្យូទ័រនីមួយៗ។</div>'
+    +'<ol class="steps"><li>ចុច «បើកទំព័របង្កើត Token» ហើយចូលគណនី GitHub។</li>'
+    +'<li>ត្រង់ <b>Repository access</b> ជ្រើស <b>Only select repositories</b> រួចជ្រើស <b>'+esc(rn)+'</b>។</li>'
+    +'<li>ត្រង់ <b>Permissions</b> ត្រូវមាន <b>Contents: Read and write</b> (ដាក់ឱ្យស្រាប់)។ ចុច <b>Generate token</b>។</li>'
+    +'<li>ចម្លង token (ចាប់ផ្តើមដោយ <b>github_pat_</b>) មកដាក់ខាងក្រោម។</li></ol>'
+    +'<p style="margin:0 0 12px"><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">បើកទំព័របង្កើត Token</a></p>'
+    +'<label class="f"><span>Repo (ម្ចាស់/ឈ្មោះ)</span><input id="ghrepo" value="'+esc(repo)+'" autocapitalize="off" autocomplete="off" spellcheck="false"></label>'
+    +'<label class="f"><span>Token</span><input id="ghtoken" type="password" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>'
+    +'<div id="ghmsg" class="muted sm" style="margin-bottom:8px"></div>'
+    +'<button class="btn pri" data-act="gh-connect">តភ្ជាប់</button>';
+}
+function ghSetupHTML(){
+  const err=gh.err?'<div class="note">'+esc(gh.errMsg)+'</div>':'';
+  if(!BRIDGE)return '<div class="bar"><h2>ភ្ជាប់ទៅ GitHub</h2></div><div class="card">'+err+ghTokenForm()
+    +'<div class="muted sm" style="margin-top:12px">បើមានឧបករណ៍មួយភ្ជាប់រួចហើយ សូមប្រើ «ចម្លងលីងតភ្ជាប់» ក្នុងការកំណត់ ដើម្បីមិនបាច់បង្កើត token ម្តងទៀត។</div></div>';
+  return '<div class="bar"><h2>ភ្ជាប់ទិន្នន័យ</h2></div><div class="card">'+err
+    +'<div style="margin-bottom:8px">សូមបើក <b>លីងពិសេស</b> ដែលម្ចាស់ផ្ញើឱ្យ (លីងដែលចុងមាន <b>#k=…</b>) ម្តងក្នុងឧបករណ៍នេះ។ ក្រោយពីនោះ ចុចលីងធម្មតាបានតែម្តង។ <b>មិនបាច់ដាក់ token ទេ។</b></div>'
+    +'<div class="muted sm">បើគ្មានលីងពិសេស សូមសុំពីម្ចាស់ ឬបើកក្នុងឧបករណ៍ដែលភ្ជាប់រួចហើយ ហើយចុច «ចម្លងលីងតភ្ជាប់» ក្នុងការកំណត់។</div></div>'
+    +'<details class="card"><summary style="cursor:pointer">ប្រើ token ផ្ទាល់ខ្លួន (សម្រាប់អ្នកជំនាញ)</summary><div style="margin-top:10px">'+ghTokenForm()+'</div></details>';
+}
+async function ghConnect(){
+  const msg=$('#ghmsg'),say=t=>{msg.textContent=t;};
+  const repo=($('#ghrepo').value||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/,'').replace(/\/+$/,''),token=($('#ghtoken').value||'').trim();
+  if(!/^[\w.\-]+\/[\w.\-]+$/.test(repo)){say('សូមបញ្ចូលឈ្មោះ repo ជាទម្រង់ ម្ចាស់/ឈ្មោះ ឧ. khkosalkin-eng/rent-manager');return;}
+  if(token.length<20){say('សូមបញ្ចូល token');return;}
+  say('កំពុងពិនិត្យ…');
+  const prev=gh.cfg;gh.cfg={repo:repo,token:token,path:GH_PATH};
+  try{
+    const r=await ghReq('/repos/'+repo);
+    if(r.status===401){gh.cfg=prev;say('Token មិនត្រឹមត្រូវ ឬផុតកំណត់');return;}
+    if(r.status===404||r.status===403){gh.cfg=prev;say('រក repo មិនឃើញ ឬ token មិនមានសិទ្ធិចូល repo នេះ');return;}
+    if(!r.ok){gh.cfg=prev;say('GitHub ឆ្លើយតបមិនត្រឹមត្រូវ ('+r.status+')');return;}
+    const j=await r.json();
+    gh.cfg.pub=(j.private===false);
+    if(j.permissions&&j.permissions.push===false){gh.cfg=prev;say('Token មិនមានសិទ្ធិសរសេរ (ត្រូវ Contents: Read and write)');return;}
+  }catch(e){gh.cfg=prev;say('ភ្ជាប់អ៊ីនធឺណិតមិនបាន');return;}
+  if(!prev||prev.repo!==repo){lsDel(GH_CACHE);lsDel(GH_PEND);gh.pending=[];gh.sha=null;gh.etag=null;Object.assign(S,emptyData());}
+  lsSet(GH_KEY,gh.cfg);gh.err='';gh.errMsg='';netNote=false;
+  ready=false;render();ghStart();await ghSync(true);
+  if(gh.pending.length)ghSchedule(300);
+}
+function ghLink(){const c=gh.cfg;if(c.key)return location.origin+location.pathname+'#k='+c.key;return location.origin+location.pathname+'#gh='+b64e(JSON.stringify({r:c.repo,t:c.token,p:c.path,u:c.pub?1:0})).replace(/\+/g,'-').replace(/\//g,'_');}
+function ghTools(){const p=gh.pending.length;return (gh.cfg&&gh.cfg.pub?'<div class="note" style="margin-top:10px">Repo នេះជា Public៖ អ្នកណាក៏មើលទិន្នន័យអ្នកជួលបាន។ សូមកុំបញ្ចូលលេខអត្តសញ្ញាណប័ណ្ណ ឬព័ត៌មានសម្ងាត់។</div>':'')+'<div class="row" style="margin-top:10px"><button class="btn sm" data-act="gh-sync">សមកាលកម្មឥឡូវនេះ</button><button class="btn sm" data-act="gh-link">ចម្លងលីងតភ្ជាប់សម្រាប់ទូរសព្ទផ្សេង</button><button class="btn sm danger" data-act="gh-off">ផ្ដាច់ការតភ្ជាប់</button></div><div class="muted sm" style="margin-top:6px">'+(p?'មាន '+p+' ការកែប្រែមិនទាន់ផ្ញើទៅ GitHub។ ':'ទិន្នន័យទាន់សម័យ។ ')+'លីងតភ្ជាប់មាន token សូមកុំចែករំលែកអ្នកដទៃ។</div>';}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}}
+async function initGh(){
+  backend='gh';
+  const m=location.hash.match(/^#gh=([\w\-=]+)$/);
+  if(m){try{const j=JSON.parse(b64d(m[1].replace(/-/g,'+').replace(/_/g,'/')));if(j&&typeof j.t==='string'&&/^[\w.\-]+\/[\w.\-]+$/.test(j.r||''))lsSet(GH_KEY,{repo:j.r,token:j.t,path:j.p||GH_PATH,pub:!!j.u});}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  const mk=BRIDGE&&location.hash.match(/^#k=([\w\-]{20,200})$/);
+  if(mk){lsSet(GH_KEY,{key:mk[1],repo:RENT_REPO,path:GH_PATH,pub:false});try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  gh.cfg=lsGet(GH_KEY);
+  if(!gh.cfg||!(gh.cfg.token||(BRIDGE&&gh.cfg.key))){gh.cfg=null;ready=true;render();return;}
+  if(!gh.cfg.path)gh.cfg.path=GH_PATH;
+  gh.pending=lsGet(GH_PEND)||[];
+  const c=lsGet(GH_CACHE);
+  if(c&&c.data){const n=normData(c.data);S.settings=n.settings;COLS.forEach(k=>{S[k]=n[k];});gh.sha=c.sha||null;gh.etag=c.etag||null;ready=true;pickStartTab();render();}
+  ghStart();
+  await ghSync(!c);
+  if(gh.pending.length)ghSchedule(300);
+}
+async function init(){
+  buildNav();render();
+  if(IS_GH){await initGh();return;}
+  let db=null;
+  try{const c=await getClaude();db=c?await c.use('db'):null;}catch(e){db=null;}
+  if(db){backend='db';dbh=db;renderChrome();subscribeAll();}
+  else{backend='local';loadLocal();ready=true;pickStartTab();render();}
+}
+
+/* ================= ជំនួយទិន្នន័យ ================= */
+const list=c=>Object.keys(S[c]).map(id=>Object.assign({},S[c][id],{id}));
+const houses=()=>list('houses').sort((a,b)=>natural(a.name,b.name));
+const roomsOf=h=>list('rooms').filter(r=>r.houseId===h).sort((a,b)=>natural(a.number,b.number));
+const activeTenants=()=>list('tenants').filter(t=>!t.moveOut);
+const tenantOfRoom=r=>activeTenants().find(t=>t.roomId===r);
+const tenantOfHouse=h=>activeTenants().find(t=>t.houseId===h&&!t.roomId);
+const placeCode=b=>String(b.roomNumber||'').replace(/[^A-Za-z0-9]/g,'')||('H'+String(b.houseId||'').replace(/[^A-Za-z0-9]/g,'').slice(-4));
+const billTitle=b=>b.houseName+(b.roomNumber?' · '+b.roomNumber:'');
+const billsOf=m=>list('bills').filter(b=>b.month===m);
+const sortBills=a=>a.sort((x,y)=>natural(x.houseName||'',y.houseName||'')||natural(x.roomNumber||'',y.roomNumber||''));
+function roomLabel(t){const r=S.rooms[t.roomId],h=S.houses[t.houseId],hn=h?h.name:(t.houseName||'—'),rn=r?r.number:(t.roomNumber||'');return rn?hn+' · '+rn:hn;}
+function eligibleTenants(m){return list('tenants').filter(t=>{const inM=(t.moveIn||'').slice(0,7);if(inM&&inM>m)return false;if(t.moveOut&&t.moveOut.slice(0,7)<m)return false;return true;});}
+function prevReadings(t,m){
+  const prior=list('bills').filter(b=>b.tenantId===t.id&&b.month<m).sort((a,b)=>a.month<b.month?1:-1);
+  const pe=prior.find(b=>b.elecCurr!=null),pw=prior.find(b=>b.waterCurr!=null);
+  return {e:pe?pe.elecCurr:num(t.elecStart),w:pw?pw.waterCurr:num(t.waterStart)};
+}
+function newBill(t,m){
+  const st=S.settings,h=S.houses[t.houseId]||{},whole=(h.kind||t.houseKind)==='whole',r=whole?{}:(S.rooms[t.roomId]||{}),pr=prevReadings(t,m);
+  const hr=h.elecRate!=null&&h.elecRate!==''?num(h.elecRate):num(st.houseElecRate);
+  return {month:m,kind:whole?'whole':'rooms',tenantId:t.id,tenantName:t.name,tenantPhone:t.phone||'',houseId:t.houseId||'',houseName:h.name||t.houseName||'',roomNumber:whole?'':(r.number||t.roomNumber||''),
+    rent:num(whole?h.rent:r.rent),elecPrev:pr.e,elecCurr:null,waterPrev:whole?0:pr.w,waterCurr:null,elecRate:whole?hr:num(st.elecRate),waterRate:whole?0:num(st.waterRate),
+    services:clean(st.services||[]),adjName:'',adjust:0,cur:st.cur,rcur:st.rcur||'USD',ucur:st.ucur||'KHR',fx:num(st.rate)||4100,status:'unpaid',paidDate:'',createdAt:Date.now()};
+}
+function usage(prev,curr){if(curr==null||curr==='')return {u:0,miss:true};const u=Math.round((num(curr)-num(prev))*1000)/1000;if(u<0)return {u:0,bad:true};return {u:u};}
+function effRates(b){
+  const st=S.settings,h=S.houses[b.houseId]||{};let er=num(b.elecRate),wr=num(b.waterRate);
+  if(b.kind==='whole'){if(!er)er=h.elecRate!=null&&h.elecRate!==''?num(h.elecRate):num(st.houseElecRate);wr=0;}
+  else{if(!er)er=num(st.elecRate);if(!wr)wr=num(st.waterRate);}
+  return {er,wr};
+}
+function calc(b){
+  const cur=b.cur||'USD',rcur=b.rcur||b.cur||'USD',ucur=b.ucur||S.settings.ucur||cur,fx=num(b.fx)||num(S.settings.rate)||4100;
+  const R=(x,c)=>rnd(x,c||cur),conv=(a,from,to)=>from===to?a:(from==='KHR'?a/fx:a*fx),T=(a,from)=>R(conv(a,from,cur));
+  const whole=b.kind==='whole',rt=effRates(b),e=usage(b.elecPrev,b.elecCurr),w=whole?{u:0}:usage(b.waterPrev,b.waterCurr);
+  const rentO=R(num(b.rent),rcur),elecO=R(e.u*rt.er,ucur),waterO=whole?0:R(w.u*rt.wr,ucur),adjO=R(num(b.adjust),rcur);
+  const svcL=(b.services||[]).filter(x=>x.name||num(x.amount)).map(x=>{const o=R(num(x.amount),rcur);return {name:x.name,o:o,t:T(o,rcur)};});
+  const rent=T(rentO,rcur),elec=T(elecO,ucur),water=T(waterO,ucur),adj=T(adjO,rcur),svc=R(svcL.reduce((t,x)=>t+x.t,0));
+  const total=R(rent+elec+water+svc+adj),warns=[];
+  const alt=cur==='KHR'?rnd(total/fx,'USD'):Math.round(total*fx/100)*100;
+  if(e.miss)warns.push('មិនទាន់បញ្ចូលលេខភ្លើងថ្មី');else if(e.bad)warns.push('លេខភ្លើងថ្មីតូចជាងលេខចាស់');
+  if(w.miss)warns.push('មិនទាន់បញ្ចូលលេខទឹកថ្មី');else if(w.bad)warns.push('លេខទឹកថ្មីតូចជាងលេខចាស់');
+  return {e,w,rentO,elecO,waterO,adjO,svcL,rent,elec,water,svc,adj,total,warns,cur,rcur,ucur,fx,alt,rt};
+}
+
+/* ================= UI ជំនួយ ================= */
+function toast(msg,kind,ms){const t=document.createElement('div');t.className='toast '+(kind||'');t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),ms||3200);return t;}
+const F=(label,name,val,o)=>{o=o||{};return '<label class="f"><span>'+label+(o.req?' <i>*</i>':'')+'</span><input name="'+name+'" type="'+(o.type||'text')+'" value="'+esc(val==null?'':val)+'" placeholder="'+esc(o.ph||'')+'" '+(o.attrs||'')+'></label>';};
+const NUMA='inputmode="decimal" step="any"';
+const val=(r,n)=>{const el=r.querySelector('[name="'+n+'"]');return el?el.value.trim():'';};
+function openModal(o){
+  const back=document.createElement('div');back.className='mback';
+  back.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(o.title)+'"><h3>'+esc(o.title)+'</h3><div>'+o.body+'</div><div class="mfoot">'+(o.onDel?'<button class="btn danger" data-m="del" style="margin-right:auto">លុប</button>':'')+'<button class="btn" data-m="cancel">បោះបង់</button>'+(o.onOk?'<button class="btn pri" data-m="ok">'+esc(o.okText||'រក្សាទុក')+'</button>':'')+'</div></div>';
+  $('#modalRoot').appendChild(back);
+  const onKey=e=>{if(e.key==='Escape')close();};
+  const close=()=>{back.remove();document.removeEventListener('keydown',onKey);};
+  document.addEventListener('keydown',onKey);
+  back.addEventListener('click',async e=>{const m=e.target.closest('[data-m]');if(!m)return;const k=m.dataset.m;
+    if(k==='cancel')close();
+    else if(k==='ok'){const r=await o.onOk(back);if(r!==false)close();}
+    else if(k==='del'){close();o.onDel();}});
+  if(o.onMount)o.onMount(back);
+  if(window.matchMedia&&matchMedia('(pointer:fine)').matches){const f=back.querySelector('input,select,textarea');if(f)f.focus();}
+  return close;
+}
+function confirmBox(msg,onYes,okText){openModal({title:'បញ្ជាក់',body:'<p style="margin:0 0 6px">'+esc(msg)+'</p>',okText:okText||'បាទ/ចាស លុប',onOk:()=>{onYes();}});}
+
+/* ================= ផ្ទាំងរុករក ================= */
+const IC={
+  houses:'<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/>',
+  tenants:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M21.5 20c0-2.7-1.5-4.7-4-5.6"/>',
+  month:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8 14h3M8 17h6"/>',
+  history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'
+};
+const NAV=[['houses','ផ្ទះ/បន្ទប់'],['tenants','អ្នកជួល'],['month','ប្រចាំខែ'],['history','ប្រវត្តិ'],['settings','ការកំណត់']];
+let tab='houses',curMonth=todayISO().slice(0,7),houseFilter='',started=false,openBill=null,grpOpen={houses:null,tenants:null};
+function pickStartTab(){if(started)return;started=true;if(list('bills').length||list('tenants').length)tab='month';}
+function buildNav(){$('#nav').innerHTML=NAV.map(n=>'<button data-tab="'+n[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span></button>').join('');}
+function renderChrome(){
+  document.body.classList.toggle('setup',backend==='gh'&&(!gh.cfg||gh.err==='auth'));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  const el=$('#sync');
+  el.textContent=backend==='loading'?'កំពុងភ្ជាប់…':backend==='gh'?ghChip():backend==='db'?(netNote?'ភ្ជាប់មិនបាន — ទិន្នន័យអាចមិនទាន់សម័យ':'រក្សាទុកក្នុងគណនី'):'រក្សាទុកតែក្នុង browser នេះ';
+}
+let rafPending=false,dirty=false;
+const typing=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName);};
+function scheduleRender(){if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;if(typing()){dirty=true;return;}render();});}
+document.addEventListener('focusout',()=>{if(!dirty)return;setTimeout(()=>{if(typing())return;dirty=false;render();},60);});
+const VIEWS={};
+function render(){
+  renderChrome();
+  const app=$('#app');
+  if(!ready){app.innerHTML='<div class="empty">កំពុងផ្ទុកទិន្នន័យ…</div>';return;}
+  if(backend==='gh'&&(!gh.cfg||gh.err==='auth')){app.innerHTML=ghSetupHTML();return;}
+  app.innerHTML=VIEWS[tab]();
+  document.querySelectorAll('#app .bill').forEach(c=>{const b=S.bills[c.dataset.id];if(b)fillOut(c,b);});
+}
+
+/* ================= ១. ផ្ទះ និងបន្ទប់ ================= */
+VIEWS.houses=function(){
+  const hs=houses(),cur=rc();
+  const card=x=>{
+    if(x.kind==='whole'){
+      const t=tenantOfHouse(x.id),er=x.elecRate!=null&&x.elecRate!==''?rateM(x.elecRate,S.settings.ucur||'KHR'):'តម្លៃទូទៅ';
+      return '<section class="card"><div class="row"><div class="sp"><b>'+esc(x.name)+'</b> <span class="badge">ផ្ទះជួល</span><div class="muted sm">'+esc(x.address||'')+'</div><div class="muted sm">ជួល '+money(x.rent,cur)+' / ខែ · ភ្លើង '+er+'<br>ទឹក៖ ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង</div></div><button class="btn sm" data-act="house-edit" data-id="'+x.id+'">កែ</button></div>'
+        +'<div class="rm"><div class="sp">'+(t?esc(t.name):'<span class="muted">ទំនេរ</span>')+'</div><span class="badge '+(t?'':'mut')+'">'+(t?'មានអ្នកជួល':'ទំនេរ')+'</span></div></section>';
+    }
+    const rs=roomsOf(x.id),occ=rs.filter(r=>tenantOfRoom(r.id)).length;
+    return '<section class="card"><div class="row"><div class="sp"><b>'+esc(x.name)+'</b> <span class="badge mut">បន្ទប់ជួល</span><div class="muted sm">'+esc(x.address||'')+'</div><div class="muted sm">'+rs.length+' បន្ទប់ · មានអ្នកជួល '+occ+' · ទំនេរ '+(rs.length-occ)+'</div></div><button class="btn sm" data-act="house-edit" data-id="'+x.id+'">កែ</button></div>'
+      +rs.map(r=>{const t=tenantOfRoom(r.id);return '<div class="rm"><b>'+esc(r.number)+'</b><div class="sp">'+(t?esc(t.name):'<span class="muted">ទំនេរ</span>')+'<div class="muted sm">'+money(r.rent,cur)+' / ខែ</div></div><span class="badge '+(t?'':'mut')+'">'+(t?'មានអ្នកជួល':'ទំនេរ')+'</span><button class="btn sm" data-act="room-edit" data-id="'+r.id+'">កែ</button></div>';}).join('')
+      +'<div style="margin-top:10px"><button class="btn sm" data-act="room-add" data-house="'+x.id+'">+ បន្ថែមបន្ទប់</button></div></section>';
+  };
+  const sec=(title,sub,items,kind,btn,none)=>{const open=grpOpen.houses===kind;
+    return '<div class="grp"><button class="gtog" data-act="grp-toggle" data-tab="houses" data-g="'+kind+'" aria-expanded="'+open+'"><span class="sp"><span class="gt">'+title+'</span><span class="muted sm" style="display:block">'+sub+'</span></span><span class="chev" aria-hidden="true">▼</span></button><button class="btn sm pri" data-act="house-add" data-kind="'+kind+'">'+btn+'</button></div>'
+    +(open?(items.length?'<div class="cards">'+items.map(card).join('')+'</div>':'<div class="card empty">'+none+'</div>'):'');};
+  const wh=hs.filter(x=>x.kind==='whole'),bl=hs.filter(x=>x.kind!=='whole');
+  const wocc=wh.filter(x=>tenantOfHouse(x.id)).length;
+  const nr=bl.reduce((n,x)=>n+roomsOf(x.id).length,0),rocc=bl.reduce((n,x)=>n+roomsOf(x.id).filter(r=>tenantOfRoom(r.id)).length,0);
+  return '<div class="bar"><h2>ផ្ទះជួល និងបន្ទប់ជួល</h2></div>'
+    +sec('ផ្ទះជួល',wh.length+' ផ្ទះ · មានអ្នកជួល '+wocc+' · ទំនេរ '+(wh.length-wocc),wh,'whole','+ ផ្ទះជួល','មិនទាន់មានផ្ទះជួលទេ។<br>ជួលទាំងផ្ទះ មានថ្លៃជួល និងថ្លៃភ្លើងផ្ទាល់ខ្លួន។')
+    +sec('បន្ទប់ជួល',bl.length+' អគារ · '+nr+' បន្ទប់ · មានអ្នកជួល '+rocc+' · ទំនេរ '+(nr-rocc),bl,'rooms','+ បន្ទប់ជួល','មិនទាន់មានបន្ទប់ជួលទេ។<br>អគារមានបន្ទប់ច្រើន ដាក់ថ្លៃជួលតាមបន្ទប់នីមួយៗ។');
+};
+function houseForm(id,kind0){
+  const x=id?S.houses[id]:{kind:kind0==='whole'?'whole':'rooms'},kind=x.kind==='whole'?'whole':'rooms';
+  const uc=S.settings.ucur==='USD'?'$':'៛',cs=rc()==='KHR'?'៛':'$';
+  openModal({title:id?'កែប្រែ':(kind==='whole'?'បន្ថែមផ្ទះជួល':'បន្ថែមបន្ទប់ជួល (អគារ)'),
+    body:'<label class="f"><span>ប្រភេទ</span><select name="kind"><option value="rooms"'+(kind==='rooms'?' selected':'')+'>បន្ទប់ជួល (អគារមានបន្ទប់ច្រើន)</option><option value="whole"'+(kind==='whole'?' selected':'')+'>ផ្ទះជួល (ជួលទាំងផ្ទះ)</option></select></label>'
+      +F('ឈ្មោះ','name',x.name,{req:1,ph:'ឧ. ផ្ទះលេខ 12'})+F('អាសយដ្ឋាន','address',x.address)
+      +'<div id="wholeBox"><div class="g2">'+F('ថ្លៃជួលផ្ទះ / ខែ ('+cs+')','rent',x.rent,{type:'number',attrs:NUMA+' min="0"'})+F('ថ្លៃភ្លើង / kWh ('+uc+')','elecRate',x.elecRate,{type:'number',attrs:NUMA+' min="0"',ph:'ទទេ = តម្លៃទូទៅ'})+'</div><div class="muted sm" style="margin-bottom:6px">ទឹក៖ ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង (មិនគិតលុយអ្នកជួល)។ ទុកថ្លៃភ្លើងទទេ ដើម្បីប្រើតម្លៃផ្ទះជួលក្នុងការកំណត់។</div></div>',
+    onMount:r=>{const k=r.querySelector('[name=kind]'),box=r.querySelector('#wholeBox');const sync=()=>{box.style.display=k.value==='whole'?'':'none';};k.onchange=sync;sync();},
+    onOk:r=>{const k=val(r,'kind'),name=val(r,'name');
+      if(!name){toast('សូមបញ្ចូលឈ្មោះ','bad');return false;}
+      if(id&&k!==kind&&(roomsOf(id).length||list('tenants').some(t=>t.houseId===id))){toast('មិនអាចប្តូរប្រភេទបានទេ ពេលមានបន្ទប់ ឬអ្នកជួលរួចហើយ','bad');return false;}
+      const d={name,address:val(r,'address'),kind:k};
+      if(k==='whole'){d.rent=num(val(r,'rent'));const e=val(r,'elecRate');d.elecRate=e===''?null:num(e);}
+      saveDoc('houses',id||uid(),d);grpOpen.houses=k==='whole'?'whole':'rooms';render();},
+    onDel:id?()=>{if(roomsOf(id).length){toast('សូមលុបបន្ទប់ទាំងអស់ក្នុងអគារនេះជាមុនសិន','bad');return;}if(tenantOfHouse(id)){toast('ផ្ទះនេះមានអ្នកជួលនៅឡើយ សូមកំណត់ថាអ្នកជួលចាកចេញជាមុន','bad');return;}confirmBox('លុប "'+x.name+'" ?',()=>{delDoc('houses',id);render();});}:null});
+}
+function roomForm(id,houseId){
+  const x=id?S.rooms[id]:{houseId:houseId};
+  const hs=houses();
+  openModal({title:id?'កែប្រែបន្ទប់':'បន្ថែមបន្ទប់',
+    body:'<label class="f"><span>ផ្ទះ</span><select name="houseId">'+hs.map(h=>'<option value="'+h.id+'"'+(h.id===x.houseId?' selected':'')+'>'+esc(h.name)+'</option>').join('')+'</select></label>'
+      +F('លេខបន្ទប់','number',x.number,{req:1,ph:'ឧ. 101'})+F('ថ្លៃជួល / ខែ ('+(rc()==='KHR'?'៛':'$')+')','rent',x.rent,{type:'number',attrs:NUMA+' min="0"'}),
+    onOk:r=>{const hid=val(r,'houseId'),number=val(r,'number');
+      if(!number){toast('សូមបញ្ចូលលេខបន្ទប់','bad');return false;}
+      if(roomsOf(hid).some(z=>z.number===number&&z.id!==id)){toast('លេខបន្ទប់នេះមានរួចហើយក្នុងផ្ទះនេះ','bad');return false;}
+      saveDoc('rooms',id||uid(),{houseId:hid,number,rent:num(val(r,'rent'))});grpOpen.houses='rooms';render();},
+    onDel:id?()=>{if(tenantOfRoom(id)){toast('បន្ទប់នេះមានអ្នកជួលនៅឡើយ សូមកំណត់ថាអ្នកជួលចាកចេញជាមុន','bad');return;}confirmBox('លុបបន្ទប់ '+x.number+' ?',()=>{delDoc('rooms',id);render();});}:null});
+}
+
+/* ================= ២. អ្នកជួល ================= */
+VIEWS.tenants=function(){
+  const isWhole=t=>t.houseKind?t.houseKind==='whole':!t.roomId;
+  const byPlace=(a,b)=>natural(roomLabel(a),roomLabel(b));
+  const all=list('tenants'),act=activeTenants().sort(byPlace),old=all.filter(t=>t.moveOut).sort((a,b)=>a.moveOut<b.moveOut?1:-1);
+  const actCard=t=>'<section class="card"><div class="row"><div class="sp"><b>'+esc(t.name)+'</b><div class="muted sm">'+esc(roomLabel(t))+(t.phone?' · '+esc(t.phone):'')+'</div></div><span class="badge">កំពុងជួល</span></div>'
+    +'<div class="muted sm" style="margin-top:6px">ចូលជួល៖ '+fmtDate(t.moveIn)+(t.deposit?' · ប្រាក់កក់ '+money(t.deposit,rc()):'')+(t.idNo?'<br>អត្តសញ្ញាណប័ណ្ណ៖ '+esc(t.idNo):'')+(t.note?'<br>'+esc(t.note):'')+'</div>'
+    +'<div class="row" style="margin-top:10px"><button class="btn sm" data-act="tenant-edit" data-id="'+t.id+'">កែប្រែ</button><button class="btn sm" data-act="tenant-out" data-id="'+t.id+'">ចាកចេញ</button></div></section>';
+  const oldCard=t=>'<section class="card"><div class="row"><div class="sp"><b>'+esc(t.name)+'</b><div class="muted sm">'+esc(roomLabel(t))+' · ចាកចេញ '+fmtDate(t.moveOut)+'</div></div><button class="btn sm danger" data-act="tenant-del" data-id="'+t.id+'">លុប</button></div></section>';
+  const sec=(title,kind,btn,none,A,O)=>{const open=grpOpen.tenants===kind;
+    return '<div class="grp"><button class="gtog" data-act="grp-toggle" data-tab="tenants" data-g="'+kind+'" aria-expanded="'+open+'"><span class="sp"><span class="gt">'+title+'</span><span class="muted sm" style="display:block">កំពុងជួល '+A.length+(O.length?' · ចាកចេញរួច '+O.length:'')+'</span></span><span class="chev" aria-hidden="true">▼</span></button><button class="btn sm pri" data-act="tenant-add" data-kind="'+kind+'">'+btn+'</button></div>'
+    +(open?(A.length?'<div class="cards">'+A.map(actCard).join('')+'</div>':'<div class="card empty">'+none+'</div>')
+      +(O.length?'<div class="sub">ចាកចេញរួច</div><div class="cards">'+O.map(oldCard).join('')+'</div>':''):'');};
+  return '<div class="bar"><h2>អ្នកជួល</h2></div>'
+    +sec('អ្នកជួលផ្ទះ','whole','+ អ្នកជួលផ្ទះ','មិនទាន់មានអ្នកជួលផ្ទះទេ។<br>ចុចប៉ូតុង «+ អ្នកជួលផ្ទះ» ហើយជ្រើសរើសផ្ទះជួល។',act.filter(isWhole),old.filter(isWhole))
+    +sec('អ្នកជួលបន្ទប់','rooms','+ អ្នកជួលបន្ទប់','មិនទាន់មានអ្នកជួលបន្ទប់ទេ។<br>ចុចប៉ូតុង «+ អ្នកជួលបន្ទប់» ហើយជ្រើសរើសអគារ និងបន្ទប់។',act.filter(t=>!isWhole(t)),old.filter(t=>!isWhole(t)));
+};
+function tenantForm(id,kind0){
+  const x=id?S.tenants[id]:{moveIn:todayISO()};
+  const hs=houses().filter(h=>(!kind0||(kind0==='whole')===(h.kind==='whole'))&&(h.kind!=='whole'||!tenantOfHouse(h.id)||h.id===x.houseId));
+  if(!hs.length||!(hs.some(h=>h.kind==='whole')||list('rooms').length)){toast(kind0==='whole'?'សូមបន្ថែមផ្ទះជួលជាមុនសិន (ផ្ទះជួលដែលមានអ្នកជួលរួច មិនអាចជ្រើសបានទេ)':kind0==='rooms'?'សូមបន្ថែមអគារ និងបន្ទប់ជួលជាមុនសិន':'សូមបន្ថែមផ្ទះជួល ឬបន្ទប់ជួលជាមុនសិន (ផ្ទះជួលដែលមានអ្នកជួលរួច មិនអាចជ្រើសបានទេ)','bad');tab='houses';render();return;}
+  const hid=x.houseId&&hs.some(h=>h.id===x.houseId)?x.houseId:hs[0].id;
+  const roomOpts=(h,sel)=>{const rs=roomsOf(h).filter(r=>!tenantOfRoom(r.id)||r.id===sel);return rs.length?rs.map(r=>'<option value="'+r.id+'"'+(r.id===sel?' selected':'')+'>'+esc(r.number)+' · '+money(r.rent,rc())+'</option>').join(''):'<option value="">គ្មានបន្ទប់ទំនេរ</option>';};
+  openModal({title:id?'កែប្រែអ្នកជួល':'ចុះឈ្មោះអ្នកជួល',
+    body:F('ឈ្មោះអ្នកជួល','name',x.name,{req:1})+F('លេខទូរស័ព្ទ','phone',x.phone,{type:'tel',attrs:'inputmode="tel"'})+F('លេខអត្តសញ្ញាណប័ណ្ណ / លិខិតឆ្លងដែន','idNo',x.idNo)
+      +'<div class="g2"><label class="f"><span>ផ្ទះ / អគារ <i>*</i></span><select name="houseId">'+hs.map(h=>'<option value="'+h.id+'"'+(h.id===hid?' selected':'')+'>'+esc(h.name)+(h.kind==='whole'?' (ផ្ទះជួល)':'')+'</option>').join('')+'</select></label>'
+      +'<label class="f" id="roomWrap"><span>បន្ទប់ <i>*</i></span><select name="roomId">'+roomOpts(hid,x.roomId)+'</select></label></div>'
+      +'<div class="muted sm" id="wholeInfo" style="margin-bottom:10px"></div>'
+      +'<div class="g2">'+F('ថ្ងៃចូលជួល','moveIn',x.moveIn,{type:'date'})+F('ប្រាក់កក់','deposit',x.deposit,{type:'number',attrs:NUMA+' min="0"'})+'</div>'
+      +'<div class="g2">'+F('លេខកុងទ័រភ្លើងដំបូង','elecStart',x.elecStart,{type:'number',attrs:NUMA+' min="0"',ph:'0'})+'<div id="waterWrap">'+F('លេខកុងទ័រទឹកដំបូង','waterStart',x.waterStart,{type:'number',attrs:NUMA+' min="0"',ph:'0'})+'</div></div>'
+      +F('កំណត់ចំណាំ','note',x.note),
+    onMount:r=>{const hs_=r.querySelector('[name=houseId]'),rs_=r.querySelector('[name=roomId]'),rw=r.querySelector('#roomWrap'),ww=r.querySelector('#waterWrap'),wi=r.querySelector('#wholeInfo');
+      const sync=reset=>{const h=S.houses[hs_.value]||{},whole=h.kind==='whole';rw.style.display=whole?'none':'';ww.style.display=whole?'none':'';wi.textContent=whole?'ជួលទាំងផ្ទះ · ថ្លៃជួល '+money(h.rent,rc())+' / ខែ · ទឹក៖ ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង':'';if(!whole&&reset)rs_.innerHTML=roomOpts(hs_.value,'');};
+      hs_.onchange=()=>sync(true);sync(false);},
+    onOk:r=>{const name=val(r,'name'),houseId=val(r,'houseId'),house=S.houses[houseId];
+      if(!name){toast('សូមបញ្ចូលឈ្មោះអ្នកជួល','bad');return false;}
+      if(!house){toast('សូមជ្រើសរើសផ្ទះ','bad');return false;}
+      const whole=house.kind==='whole';let roomId='',room={};
+      if(!whole){roomId=val(r,'roomId');room=S.rooms[roomId];if(!roomId||!room){toast('សូមជ្រើសរើសបន្ទប់ជួល','bad');return false;}}
+      saveDoc('tenants',id||uid(),{name,phone:val(r,'phone'),idNo:val(r,'idNo'),houseId,roomId,moveIn:val(r,'moveIn'),deposit:num(val(r,'deposit')),elecStart:num(val(r,'elecStart')),waterStart:whole?0:num(val(r,'waterStart')),note:val(r,'note'),moveOut:x.moveOut||'',houseName:house.name||'',houseKind:whole?'whole':'rooms',roomNumber:whole?'':room.number});
+      toast('បានរក្សាទុកអ្នកជួល','ok');grpOpen.tenants=whole?'whole':'rooms';render();}});
+}
+function moveOutForm(id){
+  const t=S.tenants[id];
+  openModal({title:'អ្នកជួលចាកចេញ',body:'<p style="margin:0 0 8px">'+esc(t.name)+' · '+esc(roomLabel(t))+'</p>'+F('ថ្ងៃចាកចេញ','moveOut',todayISO(),{type:'date'})+'<div class="muted sm">បន្ទប់នឹងត្រលប់ជាទំនេរ ហើយវិក្កយបត្រចាស់នៅរក្សាទុកក្នុងប្រវត្តិ។</div>',okText:'បញ្ជាក់',
+    onOk:r=>{const d=val(r,'moveOut');if(!d){toast('សូមជ្រើសរើសថ្ងៃ','bad');return false;}t.moveOut=d;saveDoc('tenants',id,t);render();}});
+}
+
+/* ================= ៣. ប្រចាំខែ ================= */
+VIEWS.month=function(){
+  const st=S.settings,m=curMonth,hs=houses();
+  let h='<div class="bar"><h2>បញ្ចូលទិន្នន័យប្រចាំខែ</h2></div>';
+  h+='<div class="card"><div class="row"><button class="btn sm" data-act="mprev" aria-label="ខែមុន">‹</button><input type="month" id="mpick" value="'+m+'" style="max-width:180px"><button class="btn sm" data-act="mnext" aria-label="ខែក្រោយ">›</button><span class="sp"></span>'
+    +(hs.length>1?'<select id="hfilter" style="max-width:200px"><option value="">ផ្ទះទាំងអស់</option>'+hs.map(x=>'<option value="'+x.id+'"'+(x.id===houseFilter?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')
+    +'</div><div class="muted sm" style="margin-top:4px">'+monthLabel(m)+'</div></div>';
+  if(!num(st.elecRate)&&!num(st.waterRate)&&!num(st.houseElecRate))h+='<div class="note">មិនទាន់កំណត់តម្លៃភ្លើង និងទឹកទេ។ <a href="#" data-act="goto" data-tab="settings" style="color:inherit;font-weight:700">ចូលទៅការកំណត់</a> ដើម្បីដាក់តម្លៃក្នុងមួយឯកតា។</div>';
+  const elig=eligibleTenants(m),have=new Set(billsOf(m).map(b=>b.tenantId)),missing=elig.filter(t=>!have.has(t.id));
+  if(!list('tenants').length)return h+'<div class="card empty">មិនទាន់មានអ្នកជួលទេ។<br><button class="btn pri" style="margin-top:10px" data-act="goto" data-tab="tenants">ចុះឈ្មោះអ្នកជួល</button></div>';
+  if(missing.length)h+='<div class="card"><div class="row"><div class="sp"><b>អ្នកជួល '+missing.length+' នាក់ មិនទាន់មានវិក្កយបត្រខែនេះ</b><div class="muted sm">ប្រព័ន្ធនឹងដាក់លេខកុងទ័រចាស់ ថ្លៃជួល និងសេវាលំនាំដើមឱ្យស្វ័យប្រវត្តិ</div></div><button class="btn pri" data-act="bill-gen">បង្កើត ('+missing.length+')</button></div></div>';
+  const bs=sortBills(billsOf(m).filter(b=>!houseFilter||b.houseId===houseFilter));
+  if(bs.length){
+    const tot=bs.reduce((s,b)=>s+calc(b).total,0),paid=bs.filter(b=>b.status==='paid').reduce((s,b)=>s+calc(b).total,0),cur=bs[0].cur;
+    h+='<div class="sum"><div><small>សរុបខែនេះ</small><b>'+money(tot,cur)+'</b></div><div><small>បានទទួល</small><b style="color:var(--ok)">'+money(paid,cur)+'</b></div><div><small>នៅជំពាក់</small><b style="color:var(--warn)">'+money(tot-paid,cur)+'</b></div></div>';
+    h+='<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="pdf-all">ទាញយក PDF A4 ទាំងអស់ ('+bs.length+')</button><button class="btn sm" data-act="csv-month" data-m="'+m+'">ទាញយក CSV</button></div>';
+    h+='<div class="cards">'+bs.map(billCard).join('')+'</div>';
+  }else if(!missing.length)h+='<div class="card empty">គ្មានវិក្កយបត្រសម្រាប់ខែនេះ</div>';
+  return h;
+};
+function billCard(b){
+  const whole=b.kind==='whole',v=x=>x==null?'':x,usym=(b.ucur||S.settings.ucur||b.cur)==='KHR'?'៛':'$';
+  const meter=(title,unit,pf,cf,uo,ro,ao)=>'<div class="mt"><h4>'+title+' ('+unit+')</h4><div class="g2"><label class="f"><span>លេខចាស់</span><input type="number" '+NUMA+' min="0" data-f="'+pf+'" value="'+v(b[pf])+'"></label><label class="f"><span>លេខថ្មី</span><input type="number" '+NUMA+' min="0" data-f="'+cf+'" value="'+v(b[cf])+'"></label></div><div class="calc"><span>ប្រើ <b data-out="'+uo+'"></b> '+unit+' × <b data-out="'+ro+'"></b></span><b data-out="'+ao+'"></b></div></div>';
+  const open=openBill===b.id;
+  const head='<article class="card bill'+(open?' open':'')+'" data-id="'+b.id+'"><button class="bhead" data-act="bill-toggle" aria-expanded="'+open+'"><div class="sp"><b>'+esc(billTitle(b))+'</b><div class="muted sm">'+esc(b.tenantName)+'</div><div class="wn" data-out="hwarn"></div></div><div class="tt"><b data-out="htotal"></b><div><span class="badge '+(b.status==='paid'?'ok':'warn')+'">'+(b.status==='paid'?'បានបង់':'មិនទាន់បង់')+'</span></div></div><span class="chev" aria-hidden="true">▼</span></button>';
+  if(!open)return head+'</article>';
+  return head+'<div style="margin-top:6px">'
+    +meter('ភ្លើង','kWh','elecPrev','elecCurr','eUse','eRate','eAmt')+(whole?'<div class="mt muted sm">ទឹក៖ ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង (មិនគិតលុយអ្នកជួល)</div>':meter('ទឹក','m³','waterPrev','waterCurr','wUse','wRate','wAmt'))
+    +'<div class="mt"><h4>សេវា និងផ្សេងៗ</h4>'
+    +(b.services||[]).map((s,i)=>'<div class="svc"><input data-f="svcName" data-i="'+i+'" value="'+esc(s.name)+'" placeholder="ឈ្មោះសេវា (ឧ. សំរាម)"><input type="number" '+NUMA+' data-f="svcAmt" data-i="'+i+'" value="'+v(s.amount)+'" placeholder="0"><button class="btn sm" data-act="svc-del" data-i="'+i+'" aria-label="លុបសេវា">✕</button></div>').join('')
+    +'<button class="btn sm" data-act="svc-add">+ បន្ថែមសេវា</button>'
+    +'<div class="svc" style="margin-top:8px"><input data-f="adjName" value="'+esc(b.adjName)+'" placeholder="កែតម្រូវ (ឧ. បញ្ចុះតម្លៃ)"><input type="number" '+NUMA+' data-f="adjust" value="'+(b.adjust?b.adjust:'')+'" placeholder="± 0"><span></span></div></div>'
+    +'<details class="mt"><summary>ថ្លៃជួល និងតម្លៃឯកតា</summary><div class="'+(whole?'g2':'g3')+'" style="margin-top:8px"><label class="f"><span>ថ្លៃជួល</span><input type="number" '+NUMA+' min="0" data-f="rent" value="'+v(b.rent)+'"></label><label class="f"><span>ភ្លើង/kWh ('+usym+')</span><input type="number" '+NUMA+' min="0" data-f="elecRate" value="'+v(b.elecRate)+'"></label>'+(whole?'':'<label class="f"><span>ទឹក/m³ ('+usym+')</span><input type="number" '+NUMA+' min="0" data-f="waterRate" value="'+v(b.waterRate)+'"></label>')+'</div><button class="btn sm" data-act="rates-sync">ធ្វើបច្ចុប្បន្នភាពតម្លៃ (ជួល ភ្លើង ទឹក)</button></details>'
+    +'<div class="tot"><span>សរុប</span><b data-out="total"></b></div><div class="muted sm" style="text-align:right" data-out="alt"></div><div class="muted sm" data-out="brk"></div><div class="wn" data-out="warn"></div>'
+    +'<div class="row" style="margin-top:10px"><button class="btn pri sm" data-act="inv">វិក្កយបត្រ A4</button><button class="btn sm" data-act="paid">'+(b.status==='paid'?'បោះបង់ការបង់':'សម្គាល់ថាបានបង់')+'</button><span class="sp"></span><button class="btn sm danger" data-act="bill-del">លុប</button></div></div></article>';
+}
+function fillOut(card,b){
+  const c=calc(b),cur=c.cur,set=(k,t)=>{const el=card.querySelector('[data-out="'+k+'"]');if(el)el.textContent=t;};
+  set('eUse',fmtNum(c.e.u));set('eRate',rateM(c.rt.er,c.ucur));set('eAmt',money(c.elecO,c.ucur));
+  set('wUse',fmtNum(c.w.u));set('wRate',rateM(c.rt.wr,c.ucur));set('wAmt',money(c.waterO,c.ucur));
+  set('total',money(c.total,cur));
+  set('alt',c.fx>0?'≈ '+(cur==='KHR'?money(c.alt,'USD'):money(c.alt,'KHR'))+' (1$ = '+Math.round(c.fx).toLocaleString('en-US')+'៛)':'');
+  set('brk','ជួល '+money(c.rent,cur)+(c.rcur!==cur?' ('+money(c.rentO,c.rcur)+')':'')+' + ភ្លើង '+money(c.elec,cur)+(b.kind==='whole'?'':' + ទឹក '+money(c.water,cur))+' + សេវា '+money(c.svc,cur)+(c.adj?' + កែតម្រូវ '+money(c.adj,cur):''));
+  set('warn',c.warns.join(' · '));set('htotal',money(c.total,cur));set('hwarn',c.warns.length?'⚠ '+c.warns[0]:'');
+}
+async function genBills(){
+  const m=curMonth,have=new Set(billsOf(m).map(b=>b.tenantId)),miss=eligibleTenants(m).filter(t=>!have.has(t.id));
+  for(const t of miss){await saveDoc('bills',m+'_'+t.id,newBill(t,m));}
+  toast('បានបង្កើត '+miss.length+' វិក្កយបត្រ','ok');render();
+}
+const pendingSave={};
+function applyField(b,el){
+  const f=el.dataset.f,v=el.value;
+  if(['elecPrev','waterPrev','rent','elecRate','waterRate','adjust'].indexOf(f)>=0)b[f]=v===''?0:num(v);
+  else if(f==='elecCurr'||f==='waterCurr')b[f]=v===''?null:num(v);
+  else if(f==='adjName')b.adjName=v;
+  else if(f==='svcName'&&b.services[+el.dataset.i])b.services[+el.dataset.i].name=v;
+  else if(f==='svcAmt'&&b.services[+el.dataset.i])b.services[+el.dataset.i].amount=num(v);
+}
+function flushSave(id){clearTimeout(pendingSave[id]);delete pendingSave[id];if(S.bills[id])saveDoc('bills',id,S.bills[id]);}
+
+/* ================= ៤. ប្រវត្តិ ================= */
+VIEWS.history=function(){
+  const by={};list('bills').forEach(b=>{(by[b.month]=by[b.month]||[]).push(b);});
+  const months=Object.keys(by).sort().reverse();
+  let h='<div class="bar"><h2>ប្រវត្តិប្រចាំខែ</h2></div>';
+  if(!months.length)return h+'<div class="card empty">មិនទាន់មានទិន្នន័យទេ។ ទិន្នន័យនឹងរក្សាទុកនៅទីនេះរាល់ខែ។</div>';
+  const all=list('bills'),cur0=all[0].cur,T=all.reduce((s,b)=>s+calc(b).total,0),P=all.filter(b=>b.status==='paid').reduce((s,b)=>s+calc(b).total,0);
+  h+='<div class="sum"><div><small>វិក្កយបត្រសរុប</small><b>'+all.length+'</b></div><div><small>បានទទួលសរុប</small><b style="color:var(--ok)">'+money(P,cur0)+'</b></div><div><small>នៅជំពាក់សរុប</small><b style="color:var(--warn)">'+money(T-P,cur0)+'</b></div></div>';
+  return h+'<div class="cards">'+months.map(m=>{
+    const bs=by[m],cur=bs[0].cur,tot=bs.reduce((s,b)=>s+calc(b).total,0),paid=bs.filter(b=>b.status==='paid').reduce((s,b)=>s+calc(b).total,0),un=bs.filter(b=>b.status!=='paid').length;
+    return '<section class="card"><div class="row"><div class="sp"><b>'+monthLabel(m)+'</b><div class="muted sm">'+bs.length+' វិក្កយបត្រ</div></div><span class="badge '+(un?'warn':'ok')+'">'+(un?'មិនទាន់បង់ '+un:'បង់គ្រប់')+'</span></div>'
+      +'<div class="g3" style="margin-top:8px"><div><small class="muted">សរុប</small><div><b>'+money(tot,cur)+'</b></div></div><div><small class="muted">បានទទួល</small><div><b>'+money(paid,cur)+'</b></div></div><div><small class="muted">នៅជំពាក់</small><div><b>'+money(tot-paid,cur)+'</b></div></div></div>'
+      +'<div class="row" style="margin-top:10px"><button class="btn sm pri" data-act="go-month" data-m="'+m+'">បើកមើល</button><button class="btn sm" data-act="csv-month" data-m="'+m+'">ទាញយក CSV</button></div></section>';
+  }).join('')+'</div>';
+};
+
+/* ================= ៥. ការកំណត់ ================= */
+VIEWS.settings=function(){
+  const s=S.settings,I=(label,k,o)=>{o=o||{};return '<label class="f"><span>'+label+'</span><input data-s="'+k+'" type="'+(o.type||'text')+'" value="'+esc(s[k]==null?'':s[k])+'" placeholder="'+esc(o.ph||'')+'" '+(o.attrs||'')+'></label>';};
+  const usym=s.ucur==='USD'?'$':'៛';
+  return '<div class="bar"><h2>ការកំណត់</h2></div>'
+  +'<div class="card"><b>ព័ត៌មានម្ចាស់ផ្ទះ</b><div class="muted sm" style="margin-bottom:8px">បង្ហាញនៅផ្នែកក្បាលនៃវិក្កយបត្រ</div>'+I('ឈ្មោះម្ចាស់ផ្ទះ / អាជីវកម្ម','landlord')+I('អាសយដ្ឋាន','address')+I('លេខទូរស័ព្ទ','phone',{type:'tel'})+'</div>'
+  +'<div class="card"><b>តម្លៃឯកតា</b><div class="muted sm" style="margin-bottom:8px">ប្រើសម្រាប់វិក្កយបត្រថ្មីៗ។ វិក្កយបត្រដែលបានបង្កើតរួចមិនប្រែប្រួលទេ។</div>'
+  +'<label class="f"><span>រូបិយប័ណ្ណថ្លៃជួល និងសេវា</span><select data-s="rcur"><option value="USD"'+(s.rcur!=='KHR'?' selected':'')+'>ដុល្លារ ($)</option><option value="KHR"'+(s.rcur==='KHR'?' selected':'')+'>រៀល (៛)</option></select></label>'
+  +'<label class="f"><span>រូបិយប័ណ្ណសរុបត្រូវបង់ (លើវិក្កយបត្រ)</span><select data-s="cur"><option value="USD"'+(s.cur==='USD'?' selected':'')+'>ដុល្លារ ($)</option><option value="KHR"'+(s.cur==='KHR'?' selected':'')+'>រៀល (៛)</option></select></label>'
+  +'<label class="f"><span>រូបិយប័ណ្ណថ្លៃភ្លើង និងទឹក</span><select data-s="ucur"><option value="KHR"'+(s.ucur!=='USD'?' selected':'')+'>រៀល (៛)</option><option value="USD"'+(s.ucur==='USD'?' selected':'')+'>ដុល្លារ ($)</option></select></label>'
+  +'<h4 style="margin:10px 0 4px;font-size:14px">បន្ទប់ជួល</h4><div class="g2">'+I('ថ្លៃភ្លើង / kWh ('+usym+')','elecRate',{type:'number',attrs:NUMA+' min="0"',ph:s.ucur!=='USD'?'ឧ. 1500':'ឧ. 0.35'})+I('ថ្លៃទឹក / m³ ('+usym+')','waterRate',{type:'number',attrs:NUMA+' min="0"',ph:s.ucur!=='USD'?'ឧ. 1000':'ឧ. 0.5'})+'</div>'
+  +'<h4 style="margin:10px 0 4px;font-size:14px">ផ្ទះជួល</h4><div class="g2">'+I('ថ្លៃភ្លើង / kWh ('+usym+')','houseElecRate',{type:'number',attrs:NUMA+' min="0"',ph:s.ucur!=='USD'?'ឧ. 2000':'ឧ. 0.5'})+'<div class="muted sm" style="align-self:center">ទឹក៖ ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង (មិនគិតលុយអ្នកជួល)</div></div>'
+  +'<div class="g2">'+I('អត្រាប្តូរប្រាក់ (៛ ក្នុង $1)','rate',{type:'number',attrs:'inputmode="numeric" min="0"'})+I('កាលកំណត់បង់ (ថ្ងៃទី ... ខែបន្ទាប់)','dueDay',{type:'number',attrs:'inputmode="numeric" min="1" max="28"'})+'</div>'
+  +'<div class="muted sm">ថ្លៃជួល ភ្លើង និងទឹក អាចដាក់ជារូបិយប័ណ្ណខុសគ្នា (ឧ. ជួលជាដុល្លារ ភ្លើង/ទឹកជារៀល)។ ប្រព័ន្ធបំប្លែងទាំងអស់តាមអត្រាប្តូរប្រាក់ រួចបូកជា «សរុបត្រូវបង់» តាមរូបិយប័ណ្ណដែលអ្នកជ្រើស។ វិក្កយបត្របង្ហាញសរុបទាំងពីររូបិយប័ណ្ណ។ បើប្តូររូបិយប័ណ្ណថ្លៃជួល សូមកែថ្លៃជួលក្នុងបន្ទប់ឬផ្ទះឱ្យត្រូវ។</div></div>'
+  +'<div class="card"><b>សេវាលំនាំដើម</b><div class="muted sm" style="margin-bottom:8px">ដាក់ចូលវិក្កយបត្រថ្មីស្វ័យប្រវត្តិ (ឧ. សេវាសំរាម អនាម័យ អ៊ីនធឺណិត)។ អាចកែក្នុងវិក្កយបត្រនីមួយៗបាន។</div>'
+  +(s.services||[]).map((x,i)=>'<div class="svc"><input data-ds="name" data-i="'+i+'" value="'+esc(x.name)+'" placeholder="ឈ្មោះសេវា"><input type="number" '+NUMA+' data-ds="amount" data-i="'+i+'" value="'+(x.amount==null?'':x.amount)+'" placeholder="0"><button class="btn sm" data-act="ds-del" data-i="'+i+'" aria-label="លុប">✕</button></div>').join('')
+  +'<button class="btn sm" data-act="ds-add">+ បន្ថែមសេវា</button></div>'
+  +'<div class="card"><b>ការទូទាត់លើវិក្កយបត្រ</b><label class="f" style="margin-top:8px"><span>ព័ត៌មានទូទាត់ (ឧ. ឈ្មោះគណនី លេខគណនីធនាគារ)</span><textarea data-s="payNote" rows="3">'+esc(s.payNote)+'</textarea></label>'
+  +'<div class="row" style="margin-bottom:8px">'+(/^data:image\//.test(s.qr||'')?'<img src="'+esc(s.qr)+'" alt="QR" style="width:84px;height:84px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff"><button class="btn sm danger" data-act="qr-del">លុប QR</button>':'<span class="muted sm">មិនទាន់មានរូប QR (KHQR / ធនាគារ)</span>')+'<label class="btn sm" style="cursor:pointer">ដាក់រូប QR<input type="file" id="qrfile" accept="image/*" hidden></label></div>'
+  +I('សារខាងក្រោមវិក្កយបត្រ','footer')+'</div>'
+  +'<div class="card"><b>ទិន្នន័យ</b><div class="muted sm" style="margin:4px 0 8px">'+(backend==='gh'?'ទិន្នន័យរក្សាទុកទៅម៉ាស៊ីនមេ ('+esc(gh.cfg.repo)+') ហើយមើលបានពីគ្រប់ឧបករណ៍ដែលភ្ជាប់រួច។':backend==='db'?'ទិន្នន័យរក្សាទុកក្នុងគណនី Claude របស់អ្នក ហើយមើលបានពីទូរសព្ទ និងកុំព្យូទ័រ ពេលចូលគណនីដូចគ្នា។':'ទិន្នន័យនេះរក្សាទុកតែក្នុង browser នេះប៉ុណ្ណោះ។ សូមទាញយកការបម្រុងទុកជាប្រចាំ។')+'</div>'
+  +'<div class="row"><button class="btn sm" data-act="export">ទាញយកការបម្រុងទុក (JSON)</button><label class="btn sm" style="cursor:pointer">នាំចូលពី JSON<input type="file" id="impfile" accept=".json,application/json" hidden></label></div>'+(backend==='gh'?ghTools():'')+'</div>';
+};
+function loadQR(file){
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();
+    img.onload=()=>{const sc=Math.min(1,360/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      let u=c.toDataURL('image/png');if(u.length>180000)u=c.toDataURL('image/jpeg',0.85);
+      S.settings.qr=u;saveDoc('settings',null,S.settings);render();};
+    img.onerror=()=>toast('រូបភាពមិនត្រឹមត្រូវ','bad');img.src=rd.result;};
+  rd.readAsDataURL(file);
+}
+
+/* ================= វិក្កយបត្រ A4 ================= */
+function invoiceHTML(b){
+  const c=calc(b),st=S.settings,cur=c.cur,M=n=>money(n,cur),MR=n=>money(n,c.rcur);
+  const no='INV-'+b.month.replace('-','')+'-'+placeCode(b);
+  const dp=addMonths(b.month,1).split('-'),due=(Math.min(28,Math.max(1,num(st.dueDay)||5)))+' ខែ'+KM_MONTHS[+dp[1]-1]+' ឆ្នាំ '+dp[0];
+  const issued=fmtDate(isoOf(b.createdAt||Date.now()));
+  let i=0;const rows=[];
+  const row=(d,q,u,a)=>{rows.push('<tr><td>'+(++i)+'</td><td>'+d+'</td><td class="r">'+q+'</td><td class="r">'+u+'</td><td class="r">'+a+'</td></tr>');};
+  const rd=(p,q)=>q==null?'មិនទាន់បញ្ចូលលេខថ្មី':'លេខចាស់ '+fmtNum(p)+' → លេខថ្មី '+fmtNum(q);
+  row(b.kind==='whole'?'ថ្លៃជួលផ្ទះ <span class="en">House rent</span>':'ថ្លៃជួលបន្ទប់ <span class="en">Room rent</span>','1 ខែ',MR(c.rentO),M(c.rent));
+  row('ថ្លៃភ្លើង <span class="en">Electricity</span><div class="sub">'+rd(b.elecPrev,b.elecCurr)+'</div>',fmtNum(c.e.u)+' kWh',rateM(c.rt.er,c.ucur),M(c.elec));
+  if(b.kind==='whole')row('ថ្លៃទឹក <span class="en">Water</span><div class="sub">ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង <span class="en">Paid by landlord</span></div>','—','—','—');
+  else row('ថ្លៃទឹក <span class="en">Water</span><div class="sub">'+rd(b.waterPrev,b.waterCurr)+'</div>',fmtNum(c.w.u)+' m³',rateM(c.rt.wr,c.ucur),M(c.water));
+  c.svcL.forEach(x=>row(esc(x.name||'សេវា'),'1',MR(x.o),M(x.t)));
+  if(c.adj)row(esc(b.adjName||'កែតម្រូវ'),'','',M(c.adj));
+  const qr=/^data:image\//.test(st.qr||'')?'<img src="'+esc(st.qr)+'" alt="QR">':'';
+  const hasPay=(st.payNote||'').trim()||qr;
+  return '<div class="sheet">'
+    +'<div class="ih"><div><div class="ln">'+esc(st.landlord||'ឈ្មោះម្ចាស់ផ្ទះ')+'</div><div style="font-size:13px;white-space:nowrap">'+esc(st.address||'')+'</div><div style="font-size:13px">'+(st.phone?'ទូរស័ព្ទ៖ '+esc(st.phone):'')+'</div></div>'
+    +'<div><div class="ttl">វិក្កយបត្រ <span class="en" style="font-size:16px">INVOICE</span></div><div class="ir">លេខ <span class="en">No.</span> '+esc(no)+'</div><div class="ir">កាលបរិច្ឆេទ <span class="en">Date</span> '+esc(issued)+'</div></div></div>'
+    +'<div class="info"><div><h6>អ្នកជួល <span class="en">Tenant</span></h6><div class="v"><b>'+esc(b.tenantName)+'</b></div><div class="v">'+(b.tenantPhone?esc(b.tenantPhone):'')+'</div></div>'
+    +'<div><h6>ផ្ទះ / បន្ទប់ <span class="en">Property</span></h6><div class="v"><b>'+esc(b.houseName)+(b.roomNumber?' · បន្ទប់ '+esc(b.roomNumber):'')+'</b></div><div class="v">សម្រាប់ '+esc(monthLabel(b.month))+'</div></div>'
+    +'<div><h6>កាលកំណត់បង់ <span class="en">Due date</span></h6><div class="v"><b>'+esc(due)+'</b></div></div></div>'
+    +'<table><colgroup><col style="width:34px"><col><col style="width:112px"><col style="width:96px"><col style="width:112px"></colgroup><thead><tr><th>#</th><th>បរិយាយ <span style="font-weight:400;opacity:.85">Description</span></th><th class="r">ចំនួន</th><th class="r">តម្លៃឯកតា</th><th class="r">ទឹកប្រាក់</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'
+    +'<div class="totrow"><div>'+(b.status==='paid'?'<div class="stamp">បានបង់ PAID</div>':'')+'</div><div class="tb"><div class="tl">សរុបត្រូវបង់ <span class="en">Total due</span></div><div class="tv">'+M(c.total)+'</div>'+(c.fx>0?'<div class="tr">≈ '+(cur==='KHR'?money(c.alt,'USD'):money(c.alt,'KHR'))+' (1$ = '+Math.round(c.fx).toLocaleString('en-US')+'៛)</div>':'')+'</div></div>'
+    +'<div class="mid"></div>'
+    +(hasPay?'<div class="pay"><div class="pt"><b>ព័ត៌មានទូទាត់ <span class="en">Payment</span></b>\n'+esc(st.payNote||'')+'</div>'+qr+'</div>':'')
+    +'<div class="sign"><div>អ្នកជួល <span class="en">Tenant</span></div><div>ម្ចាស់ផ្ទះ <span class="en">Landlord</span></div></div>'
+    +'<div class="foot">'+esc(st.footer||'')+'</div>'
+    +'</div>';
+}
+let viewId=null;
+function openInvoice(id){const b=S.bills[id];if(!b)return;viewId=id;$('#viewer').hidden=false;$('#vtitle').textContent=billTitle(b)+' · '+monthLabel(b.month);$('#vsheet').innerHTML=invoiceHTML(b);fitSheet();$('#vbody').scrollTop=0;}
+function closeViewer(){$('#viewer').hidden=true;$('#vsheet').innerHTML='';viewId=null;}
+function fitSheet(){const body=$('#vbody'),box=$('#vbox'),sh=$('#vsheet .sheet');if(!sh)return;const s=Math.min(1,(body.clientWidth-24)/794);box.style.width=Math.round(794*s)+'px';box.style.height=Math.round(1123*s)+'px';sh.style.transform='scale('+s+')';}
+window.addEventListener('resize',()=>{if(!$('#viewer').hidden)fitSheet();});
+
+/* ================= ទាញយក PDF / PNG / CSV / JSON ================= */
+async function saveFile(filename,data){
+  let d=null;
+  try{const c=await getClaude();d=c?await c.use('downloads'):null;}catch(e){d=null;}
+  if(!d){
+    if(!window.claude){try{const blob=data instanceof Blob?data:new Blob([data],{type:/\.csv$/i.test(filename)?'text/csv;charset=utf-8':'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('បានរក្សាទុកឯកសារ','ok');return true;}catch(e){}}
+    toast('មុខងារទាញយកមិនអាចប្រើនៅទីនេះបានទេ សូមបើកក្នុង Chrome','bad',5000);return false;}
+  try{await d.save({filename,data});toast('បានរក្សាទុកឯកសារ','ok');return true;}
+  catch(e){const k=e&&e.code;if(k==='declined')return false;toast(k==='host_unavailable'?'កម្មវិធីនេះរក្សាទុកឯកសារមិនបាន សូមបើកក្នុង Chrome':'ទាញយកមិនបាន ('+(k||'error')+')','bad',5000);return false;}
+}
+let busy=false;
+async function withBusy(msg,fn){if(busy)return;busy=true;document.body.classList.add('busy');const t=toast(msg,'',120000);try{await fn();}catch(e){console.error(e);toast('មានបញ្ហា៖ '+((e&&e.message)||e),'bad',5000);}finally{busy=false;document.body.classList.remove('busy');t.remove();}}
+async function ensureFonts(){try{await Promise.all([document.fonts.load('400 14px "Noto Sans Khmer"','កខ'),document.fonts.load('600 14px "Noto Sans Khmer"','កខ'),document.fonts.load('700 14px "Noto Sans Khmer"','កខ')]);await document.fonts.ready;}catch(e){}}
+async function renderCanvas(b){
+  if(!window.html2canvas)throw new Error('មិនអាចផ្ទុក library សម្រាប់បង្កើតរូបភាព');
+  const st=$('#stage');st.innerHTML=invoiceHTML(b);
+  await ensureFonts();
+  await Promise.all([].map.call(st.querySelectorAll('img'),i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));
+  return await window.html2canvas(st.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,windowWidth:794,scrollX:0,scrollY:0,
+    onclone:doc=>{const s=doc.getElementById('stage');if(s){s.style.left='0';s.style.top='0';s.style.position='absolute';}}});
+}
+const fileTag=b=>b.month+'-'+placeCode(b);
+async function downloadPdf(bs,name){
+  await withBusy('កំពុងបង្កើត PDF…',async()=>{
+    if(!window.jspdf)throw new Error('មិនអាចផ្ទុក library PDF');
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+    for(let i=0;i<bs.length;i++){const cv=await renderCanvas(bs[i]);if(i>0)pdf.addPage('a4','p');pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297,undefined,'FAST');}
+    await saveFile(name,pdf.output('blob'));
+  });
+}
+async function downloadPng(b){
+  await withBusy('កំពុងបង្កើតរូបភាព…',async()=>{
+    const cv=await renderCanvas(b);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(!blob)throw new Error('បង្កើតរូបភាពមិនបាន');
+    await saveFile('Invoice-'+fileTag(b)+'.png',blob);
+  });
+}
+const csvT=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+async function exportCsv(m){
+  const bs=sortBills(billsOf(m));if(!bs.length){toast('គ្មានទិន្នន័យសម្រាប់ខែនេះ','bad');return;}
+  const head=['ខែ','ផ្ទះ','បន្ទប់','អ្នកជួល','ថ្លៃជួល','ភ្លើងចាស់','ភ្លើងថ្មី','ភ្លើងប្រើ','ថ្លៃភ្លើង','ទឹកចាស់','ទឹកថ្មី','ទឹកប្រើ','ថ្លៃទឹក','សេវា','កែតម្រូវ','សរុប','រូបិយប័ណ្ណ','ស្ថានភាព'];
+  const rows=bs.map(b=>{const c=calc(b);return [m,csvT(b.houseName),csvT(b.roomNumber),csvT(b.tenantName),c.rent,b.elecPrev,b.elecCurr==null?'':b.elecCurr,c.e.u,c.elec,b.waterPrev,b.waterCurr==null?'':b.waterCurr,c.w.u,c.water,c.svc,c.adj,c.total,c.cur,b.status==='paid'?'បានបង់':'មិនទាន់បង់'].join(',');});
+  await saveFile('rent-'+m+'.csv','﻿'+head.join(',')+'\r\n'+rows.join('\r\n'));
+}
+async function exportJson(){
+  const payload={app:'rent-manager',version:1,exported:new Date().toISOString(),settings:S.settings,houses:S.houses,rooms:S.rooms,tenants:S.tenants,bills:S.bills};
+  await saveFile('rent-backup-'+todayISO()+'.json',JSON.stringify(payload,null,1));
+}
+function importJson(file){
+  const rd=new FileReader();
+  rd.onload=()=>{let j;try{j=JSON.parse(rd.result);}catch(e){toast('ឯកសារមិនត្រឹមត្រូវ','bad');return;}
+    if(!j||j.app!=='rent-manager'){toast('នេះមិនមែនជាឯកសារបម្រុងទុកនៃកម្មវិធីនេះទេ','bad');return;}
+    const ok=id=>/^[\w.\-~:@+]{1,150}$/.test(id);
+    const n=COLS.reduce((s,c)=>s+Object.keys(j[c]||{}).length,0);
+    confirmBox('នាំចូល '+n+' ទិន្នន័យ? ទិន្នន័យដែលមានលេខសម្គាល់ដូចគ្នានឹងត្រូវជំនួស។',async()=>{
+      await withBusy('កំពុងនាំចូល…',async()=>{
+        if(j.settings)await saveDoc('settings',null,Object.assign(clean(DEF),j.settings));
+        for(const c of COLS){const m=j[c]||{};for(const id of Object.keys(m)){if(ok(id)&&m[id]&&typeof m[id]==='object')await saveDoc(c,id,m[id]);}}
+        toast('នាំចូលរួចរាល់','ok');render();
+      });
+    },'នាំចូល');};
+  rd.readAsText(file);
+}
+
+/* ================= ព្រឹត្តិការណ៍ ================= */
+const ACT={
+  'house-add':d=>houseForm(null,d.kind),'house-edit':d=>houseForm(d.id),'room-add':d=>roomForm(null,d.house),'room-edit':d=>roomForm(d.id),
+  'tenant-add':d=>tenantForm(null,d.kind),'tenant-edit':d=>tenantForm(d.id),'tenant-out':d=>moveOutForm(d.id),
+  'tenant-del':d=>confirmBox('លុបអ្នកជួល "'+S.tenants[d.id].name+'" ? វិក្កយបត្រចាស់នៅតែរក្សាទុក។',()=>{delDoc('tenants',d.id);render();}),
+  'mprev':()=>{curMonth=addMonths(curMonth,-1);openBill=null;render();},'mnext':()=>{curMonth=addMonths(curMonth,1);openBill=null;render();},
+  'grp-toggle':d=>{grpOpen[d.tab]=grpOpen[d.tab]===d.g?null:d.g;render();if(grpOpen[d.tab]){const c=document.querySelector('.gtog[data-tab="'+d.tab+'"][data-g="'+d.g+'"]');if(c)c.scrollIntoView({block:'start'});}},
+  'bill-toggle':(d,el)=>{const id=el.closest('.bill').dataset.id;openBill=openBill===id?null:id;render();if(openBill){const c=document.querySelector('.bill[data-id="'+id+'"]');if(c)c.scrollIntoView({block:'start'});}},
+  'bill-gen':()=>genBills(),
+  'inv':(d,el)=>{const id=el.closest('.bill').dataset.id;flushSave(id);openInvoice(id);},
+  'paid':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;b.status=b.status==='paid'?'unpaid':'paid';b.paidDate=b.status==='paid'?todayISO():'';flushSave(id);render();},
+  'bill-del':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;confirmBox('លុបវិក្កយបត្រ '+billTitle(b)+' ?',()=>{clearTimeout(pendingSave[id]);delete pendingSave[id];delDoc('bills',id);if(openBill===id)openBill=null;render();});},
+  'rates-sync':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;const st=S.settings,h=S.houses[b.houseId]||{},t=S.tenants[b.tenantId]||{};
+    if(b.kind==='whole'){b.elecRate=h.elecRate!=null&&h.elecRate!==''?num(h.elecRate):num(st.houseElecRate);b.waterRate=0;if(h.rent!=null)b.rent=num(h.rent);}
+    else{b.elecRate=num(st.elecRate);b.waterRate=num(st.waterRate);const r=S.rooms[t.roomId];if(r)b.rent=num(r.rent);}
+    b.cur=st.cur;b.rcur=st.rcur||'USD';b.ucur=st.ucur||'KHR';b.fx=num(st.rate)||4100;flushSave(id);render();toast('បានធ្វើបច្ចុប្បន្នភាពតម្លៃ','ok');},
+  'svc-add':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;b.services=b.services||[];b.services.push({name:'',amount:0});flushSave(id);render();const c=document.querySelector('.bill[data-id="'+id+'"]');if(c){const ins=c.querySelectorAll('[data-f=svcName]');if(ins.length)ins[ins.length-1].focus();}},
+  'svc-del':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;b.services.splice(+d.i,1);flushSave(id);render();},
+  'ds-add':()=>{S.settings.services=S.settings.services||[];S.settings.services.push({name:'',amount:0});saveDoc('settings',null,S.settings);render();},
+  'ds-del':d=>{S.settings.services.splice(+d.i,1);saveDoc('settings',null,S.settings);render();},
+  'qr-del':()=>{S.settings.qr='';saveDoc('settings',null,S.settings);render();},
+  'pdf-all':()=>{const bs=sortBills(billsOf(curMonth).filter(b=>!houseFilter||b.houseId===houseFilter));if(!bs.length)return;downloadPdf(bs,'Invoices-'+curMonth+'.pdf');},
+  'csv-month':d=>exportCsv(d.m),'go-month':d=>{curMonth=d.m;tab='month';openBill=null;render();window.scrollTo(0,0);},
+  'goto':d=>{tab=d.tab;render();window.scrollTo(0,0);},'export':()=>exportJson(),
+  'gh-connect':()=>ghConnect(),
+  'gh-sync':async()=>{toast('កំពុងសមកាលកម្ម…');await ghFlush();await ghSync(true);render();if(!netNote&&!gh.err)toast('ទិន្នន័យទាន់សម័យ','ok');},
+  'gh-link':async()=>{const u=ghLink();if(await copyText(u))toast('បានចម្លងលីង។ ផ្ញើទៅទូរសព្ទផ្សេង ហើយបើកវា (កុំចែករំលែកអ្នកដទៃ)','ok',6000);else openModal({title:'លីងតភ្ជាប់',body:'<textarea readonly rows="5" onfocus="this.select()">'+esc(u)+'</textarea><div class="muted sm" style="margin-top:6px">ចម្លងលីងនេះ ហើយបើកលើទូរសព្ទផ្សេង។ មាន token សូមកុំចែករំលែកអ្នកដទៃ។</div>',okText:'បិទ',onOk:()=>{}});},
+  'gh-off':()=>confirmBox(gh.pending.length?'មាន '+gh.pending.length+' ការកែប្រែមិនទាន់ផ្ញើទៅ GitHub ហើយនឹងបាត់។ ផ្ដាច់ការតភ្ជាប់?':'ផ្ដាច់ការតភ្ជាប់ GitHub ក្នុងឧបករណ៍នេះ? (ទិន្នន័យនៅ GitHub នៅដដែល)',()=>{lsDel(GH_KEY);lsDel(GH_CACHE);lsDel(GH_PEND);gh.cfg=null;gh.pending=[];gh.sha=null;gh.etag=null;Object.assign(S,emptyData());ready=true;render();},'ផ្ដាច់')
+};
+const app=$('#app');
+app.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;e.preventDefault();const fn=ACT[el.dataset.act];if(fn)fn(el.dataset,el);});
+app.addEventListener('input',e=>{
+  const el=e.target,card=el.closest('.bill');if(!card||!el.dataset.f)return;
+  const id=card.dataset.id,b=S.bills[id];if(!b)return;
+  applyField(b,el);fillOut(card,b);clearTimeout(pendingSave[id]);pendingSave[id]=setTimeout(()=>flushSave(id),800);
+});
+app.addEventListener('change',e=>{
+  const el=e.target,card=el.closest('.bill');
+  if(card&&el.dataset.f){const id=card.dataset.id,b=S.bills[id];if(b){applyField(b,el);fillOut(card,b);flushSave(id);}return;}
+  if(el.dataset.s){const k=el.dataset.s;let v=el.value;
+    if(['rate','elecRate','waterRate','houseElecRate'].indexOf(k)>=0)v=Math.max(0,num(v));
+    if(k==='dueDay')v=Math.min(28,Math.max(1,Math.round(num(v))||5));
+    S.settings[k]=v;saveDoc('settings',null,S.settings);if(k==='cur'||k==='rcur'||k==='ucur'||k==='dueDay')render();return;}
+  if(el.dataset.ds){const x=S.settings.services[+el.dataset.i];if(x){x[el.dataset.ds]=el.dataset.ds==='amount'?num(el.value):el.value;saveDoc('settings',null,S.settings);}return;}
+  if(el.id==='mpick'){if(/^\d{4}-\d{2}$/.test(el.value)){curMonth=el.value;openBill=null;render();}return;}
+  if(el.id==='hfilter'){houseFilter=el.value;openBill=null;render();return;}
+  if(el.id==='qrfile'&&el.files[0]){loadQR(el.files[0]);return;}
+  if(el.id==='impfile'&&el.files[0]){importJson(el.files[0]);el.value='';return;}
+});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render();window.scrollTo(0,0);});
+$('#viewer').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!viewId)return;const bill=S.bills[viewId];if(!bill)return;
+  if(b.dataset.v==='close')closeViewer();
+  else if(b.dataset.v==='pdf')downloadPdf([bill],'Invoice-'+fileTag(bill)+'.pdf');
+  else if(b.dataset.v==='png')downloadPng(bill);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').hidden&&!$('#modalRoot').children.length)closeViewer();});
+window.addEventListener('beforeunload',()=>{Object.keys(pendingSave).forEach(flushSave);});
+init();
+})();
+</script>
+</body>
+</html>

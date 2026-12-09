@@ -384,7 +384,10 @@ const IC={
 };
 const NAV=[['tenants','អ្នកជួល/បន្ទប់'],['month','ប្រចាំខែ'],['history','ប្រវត្តិ'],['settings','ការកំណត់']];
 let tab='tenants',curMonth=todayISO().slice(0,7),houseFilter='',started=false,openBill=null,grpOpen={houses:'rooms',tenants:null};
-function pickStartTab(){if(started)return;started=true;tab='tenants';}
+function pickStartTab(){
+  if(started)return;started=true;tab='tenants';
+  try{const u=JSON.parse(sessionStorage.getItem('rent-ui')||'null');if(u){if(u.tab&&VIEWS[u.tab])tab=u.tab;if(/^\d{4}-\d{2}$/.test(u.m||''))curMonth=u.m;}}catch(e){}
+}
 function buildNav(){$('#nav').innerHTML=NAV.map(n=>'<button data-tab="'+n[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span></button>').join('');}
 function renderChrome(){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
@@ -401,6 +404,7 @@ function render(){
   const app=$('#app');
   if(!ready){app.innerHTML='<div class="empty">កំពុងផ្ទុកទិន្នន័យ…</div>';return;}
   app.innerHTML=VIEWS[tab]();
+  try{sessionStorage.setItem('rent-ui',JSON.stringify({tab:tab,m:curMonth}));}catch(e){}
   document.querySelectorAll('#app .bill').forEach(c=>{const b=S.bills[c.dataset.id];if(b)fillOut(c,b);});
   refreshHints(app);
 }

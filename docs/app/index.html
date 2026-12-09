@@ -526,8 +526,23 @@ function alertsHTML(){
   if(liveBills().length&&(age===null||age>=7))h+='<div class="note" style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span>💾 '+(age===null?'មិនទាន់ធ្លាប់ទាញយកការបម្រុងទុកទេ':'បម្រុងទុកចុងក្រោយ '+age+' ថ្ងៃមុន')+'</span><button class="btn sm" data-act="export">បម្រុងទុកឥឡូវ</button></div>';
   return h;
 }
+function refreshStaleBills(m){
+  const st=S.settings;
+  billsOf(m).forEach(b=>{
+    if(b.kind==='whole'||b.status==='paid'||pendingSave[b.id])return;
+    const noRead=b.elecCurr==null&&b.waterCurr==null,unset=!num(b.rent)&&!num(b.elecRate)&&!num(b.waterRate);
+    if(!noRead&&!unset)return;
+    const nb=clean(b);
+    if(!num(nb.rent))nb.rent=num(st.roomRent);
+    if(!num(nb.elecRate))nb.elecRate=num(st.elecRate);
+    if(!num(nb.waterRate))nb.waterRate=num(st.waterRate);
+    if(noRead){nb.cur=st.cur;nb.rcur=st.rcur||'USD';nb.ucur=st.ucur||'KHR';nb.fx=num(st.rate)||4100;if(!(nb.services&&nb.services.length))nb.services=clean(st.services||[]);}
+    if(stable(nb)!==stable(b))saveDoc('bills',b.id,nb);
+  });
+}
 VIEWS.month=function(){
   const st=S.settings,m=curMonth,hs=houses().filter(x=>x.kind!=='whole');
+  refreshStaleBills(m);
   let h='<div class="bar"><h2>បញ្ចូលទិន្នន័យប្រចាំខែ</h2></div>'+alertsHTML();
   h+='<div class="card"><div class="row"><button class="btn sm" data-act="mprev" aria-label="ខែមុន">‹</button><input type="month" id="mpick" value="'+m+'" style="max-width:180px"><button class="btn sm" data-act="mnext" aria-label="ខែក្រោយ">›</button><span class="sp"></span>'
     +(hs.length>1?'<select id="hfilter" style="max-width:200px"><option value="">ផ្ទះទាំងអស់</option>'+hs.map(x=>'<option value="'+x.id+'"'+(x.id===houseFilter?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>':'')

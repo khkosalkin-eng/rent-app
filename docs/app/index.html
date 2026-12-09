@@ -384,7 +384,7 @@ const IC={
 };
 const NAV=[['tenants','អ្នកជួល/បន្ទប់'],['month','ប្រចាំខែ'],['history','ប្រវត្តិ'],['settings','ការកំណត់']];
 let tab='tenants',curMonth=todayISO().slice(0,7),houseFilter='',started=false,openBill=null,grpOpen={houses:'rooms',tenants:null};
-function pickStartTab(){if(started)return;started=true;if(list('bills').length||list('tenants').length)tab='month';}
+function pickStartTab(){if(started)return;started=true;tab='tenants';}
 function buildNav(){$('#nav').innerHTML=NAV.map(n=>'<button data-tab="'+n[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n[0]]+'</svg><span>'+n[1]+'</span></button>').join('');}
 function renderChrome(){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));

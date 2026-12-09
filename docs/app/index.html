@@ -694,7 +694,7 @@ function invoiceHTML(b){
     +'<div><h6>ផ្ទះ / បន្ទប់ <span class="en">Property</span></h6><div class="v"><b>'+(b.roomNumber?'បន្ទប់ '+esc(b.roomNumber):esc(b.houseName))+'</b></div><div class="v">សម្រាប់ '+esc(monthLabel(b.month))+'</div></div>'
     +'<div><h6>កាលកំណត់បង់ <span class="en">Due date</span></h6><div class="v"><b>'+esc(due)+'</b></div></div></div>'
     +'<table><colgroup><col style="width:34px"><col><col style="width:112px"><col style="width:96px"><col style="width:112px"></colgroup><thead><tr><th>#</th><th>បរិយាយ <span style="font-weight:400;opacity:.85">Description</span></th><th class="r">ចំនួន</th><th class="r">តម្លៃឯកតា</th><th class="r">ទឹកប្រាក់</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'
-    +'<div class="totrow"><div>'+(b.status==='paid'?'<div class="stamp">បានបង់ PAID</div>':'')+'</div><div class="tb"><div class="tl">សរុបត្រូវបង់ <span class="en">Total due</span></div><div class="tv">'+M(c.total)+'</div>'+(c.fx>0?'<div class="tr">≈ '+(cur==='KHR'?money(c.alt,'USD'):money(c.alt,'KHR'))+' (1$ = '+Math.round(c.fx).toLocaleString('de-DE')+'៛)</div>':'')+'</div></div>'
+    +'<div class="totrow"><div></div><div class="tb"><div class="tl">សរុបត្រូវបង់ <span class="en">Total due</span></div><div class="tv">'+M(c.total)+'</div>'+(c.fx>0?'<div class="tr">≈ '+(cur==='KHR'?money(c.alt,'USD'):money(c.alt,'KHR'))+' (1$ = '+Math.round(c.fx).toLocaleString('de-DE')+'៛)</div>':'')+'</div></div>'
     +'<div class="mid"></div>'
     +(hasPay?'<div class="pay"><div class="pt"><b>ព័ត៌មានទូទាត់ <span class="en">Payment</span></b>\n'+esc(st.payNote||'')+'</div>'+qr+'</div>':'')
     +'<div class="sign"><div>អ្នកជួល <span class="en">Tenant</span></div><div>ម្ចាស់ផ្ទះ <span class="en">Landlord</span></div></div>'

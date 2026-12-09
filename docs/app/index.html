@@ -650,13 +650,22 @@ VIEWS.settings=function(){
   +'<div class="card"><div class="row"><div class="sp"><b>សំឡេងពេលចុច</b><div class="muted sm">លឺសំឡេងខ្លីៗពេលចុចប៊ូតុង</div></div><button class="btn sm" data-act="sound-toggle">'+(soundOn()?'បើក ✓':'បិទ')+'</button></div></div>'
   +'<div class="card"><button class="btn pri" data-act="save-all" style="width:100%">រក្សាទុក</button><div class="muted sm" style="margin-top:6px;text-align:center">ទិន្នន័យរក្សាទុកស្វ័យប្រវត្តិ។ ចុចប៊ូតុងនេះពេលបញ្ចប់ការកែប្រែ ដើម្បីប្រាកដ។</div></div>';
 };
+async function findQR(img){
+  try{if(!('BarcodeDetector' in window))return null;const d=new BarcodeDetector({formats:['qr_code']});const r=await d.detect(img);if(r&&r[0]&&r[0].boundingBox)return r[0].boundingBox;}catch(e){}
+  return null;
+}
 function loadQR(file){
   const rd=new FileReader();
   rd.onload=()=>{const img=new Image();
-    img.onload=()=>{const sc=Math.min(1,360/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
-      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
-      let u=c.toDataURL('image/png');if(u.length>180000)u=c.toDataURL('image/jpeg',0.85);
-      S.settings.qr=u;saveDoc('settings',null,S.settings);render();};
+    img.onload=async()=>{
+      let sx=0,sy=0,sw=img.width,sh=img.height,cropped=false;
+      const bb=await findQR(img);
+      if(bb&&bb.width>20){const pad=Math.round(Math.max(bb.width,bb.height)*0.08);sx=Math.max(0,Math.floor(bb.x-pad));sy=Math.max(0,Math.floor(bb.y-pad));sw=Math.min(img.width-sx,Math.ceil(bb.width+2*pad));sh=Math.min(img.height-sy,Math.ceil(bb.height+2*pad));cropped=true;}
+      const sc=Math.min(1,1000/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*sc));c.height=Math.max(1,Math.round(sh*sc));
+      const x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+      let u=c.toDataURL('image/png');if(u.length>400000)u=c.toDataURL('image/jpeg',0.92);
+      S.settings.qr=u;saveDoc('settings',null,S.settings);render();
+      toast(cropped?'បានកាត់យកតែ QR ពីរូបភាព ✓':'បានផ្ទុករូប QR (សូមប្រើរូបដែលកាត់តែ QR ឲ្យស្កេនបាន)','ok',3500);};
     img.onerror=()=>toast('រូបភាពមិនត្រឹមត្រូវ','bad');img.src=rd.result;};
   rd.readAsDataURL(file);
 }

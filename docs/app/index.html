@@ -529,7 +529,7 @@ function moveOutForm(id){
 const BK_KEY='rent-last-backup';
 const lastBackup=()=>{try{return localStorage.getItem(BK_KEY)||'';}catch(e){return '';}};
 const dayNum=iso=>{const p=iso.split('-').map(Number);return Math.round(Date.UTC(p[0],p[1]-1,p[2])/864e5);};
-const dueOf=b=>{const d=Math.min(28,Math.max(1,num(S.settings.dueDay)||5));return addMonths(b.month,1)+'-'+pad(d);};
+const dueOf=b=>{const d=Math.min(28,Math.max(1,num(S.settings.dueDay)||5));return b.month+'-'+pad(d);};
 const lateDays=b=>{if(b.status==='paid')return 0;if(calc(b).warns.length)return 0;const n=dayNum(todayISO())-dayNum(dueOf(b));return n>0?n:0;};
 const overdueBills=()=>liveBills().filter(b=>lateDays(b)>0).sort((a,b)=>lateDays(b)-lateDays(a));
 function alertsHTML(){
@@ -652,7 +652,7 @@ VIEWS.settings=function(){
   +'<label class="f"><span>រូបិយប័ណ្ណថ្លៃភ្លើង និងទឹក</span><select data-s="ucur"><option value="KHR"'+(s.ucur!=='USD'?' selected':'')+'>រៀល (៛)</option><option value="USD"'+(s.ucur==='USD'?' selected':'')+'>ដុល្លារ ($)</option></select></label>'
   +'<h4 style="margin:10px 0 4px;font-size:14px">បន្ទប់ជួល</h4><div class="g2">'+I('ថ្លៃភ្លើង / kWh ('+usym+')','elecRate',{type:'number',attrs:NUMA+' min="0" data-money="'+(s.ucur||'KHR')+'"',ph:s.ucur!=='USD'?'ឧ. 1500':'ឧ. 0.35'})+I('ថ្លៃទឹក / m³ ('+usym+')','waterRate',{type:'number',attrs:NUMA+' min="0" data-money="'+(s.ucur||'KHR')+'"',ph:s.ucur!=='USD'?'ឧ. 1000':'ឧ. 0.5'})+'</div>'
   +'<div class="g2">'+I('ថ្លៃជួលបន្ទប់ / ខែ ('+(rc()==='KHR'?'៛':'$')+') — ទូទៅគ្រប់បន្ទប់','roomRent',{type:'number',attrs:NUMA+' min="0" data-money="'+rc()+'"',ph:'ឧ. 100'})+'<div class="muted sm" style="align-self:center">បន្ទប់ទាំងអស់យកថ្លៃនេះស្មើៗគ្នា</div></div>'
-  +'<div class="g2">'+I('អត្រាប្តូរប្រាក់ (៛ ក្នុង $1)','rate',{type:'number',attrs:'inputmode="numeric" min="0" data-money="KHR"'})+I('កាលកំណត់បង់ (ថ្ងៃទី ... ខែបន្ទាប់)','dueDay',{type:'number',attrs:'inputmode="numeric" min="1" max="28"'})+'</div>'
+  +'<div class="g2">'+I('អត្រាប្តូរប្រាក់ (៛ ក្នុង $1)','rate',{type:'number',attrs:'inputmode="numeric" min="0" data-money="KHR"'})+I('កាលកំណត់បង់ (ថ្ងៃទី ... ក្នុងខែវិក្កយបត្រ)','dueDay',{type:'number',attrs:'inputmode="numeric" min="1" max="28"'})+'</div>'
   +'<div class="muted sm">ថ្លៃជួល ភ្លើង និងទឹក អាចដាក់ជារូបិយប័ណ្ណខុសគ្នា (ឧ. ជួលជាដុល្លារ ភ្លើង/ទឹកជារៀល)។ ប្រព័ន្ធបំប្លែងទាំងអស់តាមអត្រាប្តូរប្រាក់ រួចបូកជា «សរុបត្រូវបង់» តាមរូបិយប័ណ្ណដែលអ្នកជ្រើស។ វិក្កយបត្របង្ហាញសរុបទាំងពីររូបិយប័ណ្ណ។ បើប្តូររូបិយប័ណ្ណថ្លៃជួល សូមកែថ្លៃជួលបន្ទប់ខាងលើឱ្យត្រូវ។</div></details></div>'
   +'<div class="card"><b>សេវាលំនាំដើម</b><div class="muted sm" style="margin-bottom:8px">ដាក់ចូលវិក្កយបត្រថ្មីស្វ័យប្រវត្តិ (ឧ. សេវាសំរាម អនាម័យ អ៊ីនធឺណិត)។ អាចកែក្នុងវិក្កយបត្រនីមួយៗបាន។</div>'
   +(s.services||[]).map((x,i)=>'<div class="svc"><input data-ds="name" data-i="'+i+'" value="'+esc(x.name)+'" placeholder="ឈ្មោះសេវា"><input type="number" '+NUMA+' data-ds="amount" data-i="'+i+'" value="'+(x.amount==null?'':x.amount)+'" placeholder="0"><button class="btn sm" data-act="ds-del" data-i="'+i+'" aria-label="លុប">✕</button></div>').join('')
@@ -691,7 +691,7 @@ function loadQR(file){
 function invoiceHTML(b){
   const c=calc(b),st=S.settings,cur=c.cur,M=n=>money(n,cur),MR=n=>money(n,c.rcur);
   const no='INV-'+b.month.replace('-','')+'-'+placeCode(b);
-  const dp=addMonths(b.month,1).split('-'),due=(Math.min(28,Math.max(1,num(st.dueDay)||5)))+' ខែ'+KM_MONTHS[+dp[1]-1]+' ឆ្នាំ '+dp[0];
+  const dp=b.month.split('-'),due=(Math.min(28,Math.max(1,num(st.dueDay)||5)))+' ខែ'+KM_MONTHS[+dp[1]-1]+' ឆ្នាំ '+dp[0];
   const issued=fmtDate(isoOf(b.createdAt||Date.now()));
   let i=0;const rows=[];
   const row=(d,q,u,a)=>{rows.push('<tr><td>'+(++i)+'</td><td>'+d+'</td><td class="r">'+q+'</td><td class="r">'+u+'</td><td class="r">'+a+'</td></tr>');};

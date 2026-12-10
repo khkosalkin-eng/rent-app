@@ -96,6 +96,17 @@ details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}
 .vbar .sp{flex:1}
 .vbody{flex:1;overflow:auto;padding:12px}
 .vbox{margin:0 auto;overflow:hidden;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.25)}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body.printing>*{display:none!important}
+  body.printing>#printArea{display:block!important}
+  #printArea .pp{width:794px;height:1122px;overflow:hidden;break-after:page;page-break-after:always}
+  #printArea .pp:last-child{break-after:auto;page-break-after:auto}
+  #printArea .sheet{width:794px;height:1122px;transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 #stage{position:fixed;left:-10000px;top:0;width:794px;height:1123px;pointer-events:none}
 #toasts{position:fixed;left:0;right:0;bottom:84px;z-index:90;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 12px}
 .toast{background:#16212b;color:#fff;padding:8px 16px;border-radius:12px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:520px}
@@ -146,13 +157,13 @@ details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}
   <div class="vbar">
     <button class="btn sm" data-v="close">✕ បិទ</button>
     <span class="sp"></span>
-    <button class="btn sm" data-v="png">រូបភាព PNG</button>
-    <button class="btn sm pri" data-v="pdf">ទាញយក PDF</button>
+    <button class="btn sm pri" data-v="print">🖨 ព្រីន A4</button>
     <b id="vtitle"></b>
   </div>
   <div class="vbody" id="vbody"><div class="vbox" id="vbox"><div id="vsheet"></div></div></div>
 </div>
 <div id="stage" aria-hidden="true"></div>
+<div id="printArea" aria-hidden="true"></div>
 <div id="toasts" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
@@ -561,10 +572,10 @@ VIEWS.month=function(){
   if(bs.length){
     const tot=bs.reduce((s,b)=>s+calc(b).total,0),paid=bs.filter(b=>b.status==='paid').reduce((s,b)=>s+calc(b).total,0),cur=bs[0].cur;
     h+='<div class="sum"><div><small>សរុបខែនេះ</small><b>'+money(tot,cur)+'</b></div><div><small>បានទទួល</small><b style="color:var(--ok)">'+money(paid,cur)+'</b></div><div><small>នៅជំពាក់</small><b style="color:var(--warn)">'+money(tot-paid,cur)+'</b></div></div>';
-    h+='<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="pdf-all">ទាញយក PDF A4 ទាំងអស់ ('+bs.length+')</button><button class="btn sm" data-act="csv-month" data-m="'+m+'">ទាញយក CSV</button></div>';
+    h+='<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="pdf-all">🖨 ព្រីន A4 ទាំងអស់ ('+bs.length+')</button><button class="btn sm" data-act="csv-month" data-m="'+m+'">ទាញយក CSV</button></div>';
     h+='<div class="cards">'+bs.map(billCard).join('')+'</div>';
     h+='<div class="card" style="margin-top:12px">'
-      +'<button class="btn" data-act="print-done" style="width:100%;margin-top:12px">🖨 ព្រីនវិក្កយបត្រដែលបំពេញរួច ('+bs.filter(b=>!calc(b).warns.length).length+')</button><div class="muted sm" style="margin-top:4px;text-align:center">ព្រីនតែបន្ទប់ដែលបានបញ្ចូលលេខភ្លើង និងទឹករួច។ បានជាឯកសារ PDF A4 មួយបន្ទប់ក្នុងមួយទំព័រ ហើយអាចបើកព្រីនបាន។</div></div>';
+      +'<button class="btn" data-act="print-done" style="width:100%;margin-top:12px">🖨 ព្រីនវិក្កយបត្រដែលបំពេញរួច ('+bs.filter(b=>!calc(b).warns.length).length+')</button><div class="muted sm" style="margin-top:4px;text-align:center">ព្រីនតែបន្ទប់ដែលបានបញ្ចូលលេខភ្លើង និងទឹករួច។ បើកផ្ទាំងព្រីនរបស់ទូរសព្ទដោយផ្ទាល់ ជាក្រដាស A4 មួយបន្ទប់ក្នុងមួយទំព័រ។</div></div>';
   }else if(!missing.length)h+='<div class="card empty">គ្មានវិក្កយបត្រសម្រាប់ខែនេះ</div>';
   return h;
 };
@@ -732,6 +743,17 @@ async function renderCanvas(b){
     onclone:doc=>{const s=doc.getElementById('stage');if(s){s.style.left='0';s.style.top='0';s.style.position='absolute';}}});
 }
 const fileTag=b=>b.month+'-'+placeCode(b);
+async function printBills(bs){
+  if(!bs||!bs.length)return;
+  Object.keys(pendingSave).forEach(flushSave);
+  const pa=$('#printArea');
+  pa.innerHTML=bs.map(b=>'<div class="pp">'+invoiceHTML(b)+'</div>').join('');
+  await ensureFonts();
+  await Promise.all([].map.call(pa.querySelectorAll('img'),i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));
+  document.body.classList.add('printing');
+  try{window.print();}catch(e){document.body.classList.remove('printing');pa.innerHTML='';toast('ព្រីនមិនបាន','bad');}
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');const pa=$('#printArea');if(pa)pa.innerHTML='';});
 async function downloadPdf(bs,name){
   await withBusy('កំពុងបង្កើត PDF…',async()=>{
     if(!window.jspdf)throw new Error('មិនអាចផ្ទុក library PDF');
@@ -823,7 +845,7 @@ const ACT={
   'ds-add':()=>{S.settings.services=S.settings.services||[];S.settings.services.push({name:'',amount:0});saveDoc('settings',null,S.settings);render();},
   'ds-del':d=>{S.settings.services.splice(+d.i,1);saveDoc('settings',null,S.settings);render();},
   'qr-del':()=>{S.settings.qr='';saveDoc('settings',null,S.settings);render();},
-  'pdf-all':()=>{const bs=sortBills(billsOf(curMonth).filter(b=>!houseFilter||b.houseId===houseFilter));if(!bs.length)return;downloadPdf(bs,'Invoices-'+curMonth+'.pdf');},
+  'pdf-all':()=>{const bs=sortBills(billsOf(curMonth).filter(b=>!houseFilter||b.houseId===houseFilter));if(!bs.length)return;printBills(bs);},
   'csv-month':d=>exportCsv(d.m),'go-month':d=>{curMonth=d.m;tab='month';openBill=null;render();window.scrollTo(0,0);},
   'save-all':()=>{const st=S.settings;
     document.querySelectorAll('#app [data-s]').forEach(el=>{const k=el.dataset.s;let v=el.value;
@@ -833,7 +855,7 @@ const ACT={
     document.querySelectorAll('#app [data-ds]').forEach(el=>{const x=(st.services||[])[+el.dataset.i];if(x)x[el.dataset.ds]=el.dataset.ds==='amount'?num(el.value):el.value;});
     saveDoc('settings',null,st);Object.keys(pendingSave).forEach(flushSave);toast('បានរក្សាទុករួចរាល់','ok');},
   'sound-toggle':()=>{try{localStorage.setItem(SND_KEY,soundOn()?'1':'0');}catch(e){}render();},
-  'print-done':()=>{const bs=sortBills(billsOf(curMonth).filter(b=>!houseFilter||b.houseId===houseFilter).filter(b=>!calc(b).warns.length));if(!bs.length){toast('មិនទាន់មានវិក្កយបត្រដែលបំពេញរួចទេ','bad');return;}Object.keys(pendingSave).forEach(flushSave);downloadPdf(bs,'Invoices-'+curMonth+'-ready.pdf');},
+  'print-done':()=>{const bs=sortBills(billsOf(curMonth).filter(b=>!houseFilter||b.houseId===houseFilter).filter(b=>!calc(b).warns.length));if(!bs.length){toast('មិនទាន់មានវិក្កយបត្រដែលបំពេញរួចទេ','bad');return;}printBills(bs);},
   'bill-save':(d,el)=>{const id=el.closest('.bill').dataset.id;flushSave(id);toast('បានរក្សាទុករួចរាល់ ✓','ok',1400);setTimeout(()=>{if(openBill===id){openBill=null;render();}},700);},
   'save-bills':()=>{Object.keys(pendingSave).forEach(flushSave);toast('បានរក្សាទុករួចរាល់','ok');},
   'goto':d=>{tab=d.tab;render();window.scrollTo(0,0);},'export':()=>exportJson(),
@@ -866,8 +888,7 @@ app.addEventListener('change',e=>{
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render();window.scrollTo(0,0);});
 $('#viewer').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!viewId)return;const bill=S.bills[viewId];if(!bill)return;
   if(b.dataset.v==='close')closeViewer();
-  else if(b.dataset.v==='pdf')downloadPdf([bill],'Invoice-'+fileTag(bill)+'.pdf');
-  else if(b.dataset.v==='png')downloadPng(bill);});
+  else if(b.dataset.v==='print')printBills([bill]);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').hidden&&!$('#modalRoot').children.length)closeViewer();});
 window.addEventListener('beforeunload',()=>{Object.keys(pendingSave).forEach(flushSave);});
 init();

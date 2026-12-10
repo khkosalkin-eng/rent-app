@@ -79,6 +79,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visi
 .bhead{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .bhead .tt{text-align:right;white-space:nowrap}
 .bhead .tt b{font-size:16px}
+.pay-badge{cursor:pointer;padding:3px 12px;border:1px solid currentColor;user-select:none}
 .chev{color:var(--muted);font-size:14px;width:16px;text-align:center}
 .bhead[aria-expanded=true] .chev{transform:rotate(180deg)}
 .bill.open{border-color:var(--brand)}
@@ -583,7 +584,7 @@ function billCard(b){
   const whole=b.kind==='whole',v=x=>x==null?'':x,usym=(b.ucur||S.settings.ucur||b.cur)==='KHR'?'៛':'$';
   const meter=(title,unit,pf,cf,uo,ro,ao)=>'<div class="mt"><h4>'+title+' ('+unit+')</h4><div class="g2"><label class="f"><span>លេខចាស់</span><input type="number" '+NUMA+' min="0" data-f="'+pf+'" value="'+v(b[pf])+'"></label><label class="f"><span>លេខថ្មី</span><input type="number" '+NUMA+' min="0" data-f="'+cf+'" value="'+v(b[cf])+'"></label></div><div class="calc"><span>ប្រើ <b data-out="'+uo+'"></b> '+unit+' × <b data-out="'+ro+'"></b></span><b data-out="'+ao+'"></b></div></div>';
   const open=openBill===b.id;
-  const head='<article class="card bill'+(open?' open':'')+'" data-id="'+b.id+'"><button class="bhead" data-act="bill-toggle" aria-expanded="'+open+'"><div class="sp"><b>'+esc(billTitle(b))+'</b><div class="muted sm">'+esc(b.tenantName)+'</div><div class="wn" data-out="hwarn"></div></div><div class="tt"><b data-out="htotal"></b><div>'+(lateDays(b)?'<span class="badge bad">យឺត '+lateDays(b)+' ថ្ងៃ</span> ':'')+'<span class="badge '+(calc(b).warns.length?'warn':'ok')+'" data-out="hbadge">'+(calc(b).warns.length?'មិនទាន់បំពេញរួច':'បានបំពេញរួច')+'</span></div></div><span class="chev" aria-hidden="true">▼</span></button>';
+  const head='<article class="card bill'+(open?' open':'')+'" data-id="'+b.id+'"><button class="bhead" data-act="bill-toggle" aria-expanded="'+open+'"><div class="sp"><b>'+esc(billTitle(b))+'</b><div class="muted sm">'+esc(b.tenantName)+'</div><div class="wn" data-out="hwarn"></div></div><div class="tt"><b data-out="htotal"></b><div>'+(lateDays(b)?'<span class="badge bad">យឺត '+lateDays(b)+' ថ្ងៃ</span> ':'')+'<span class="badge '+(calc(b).warns.length?'warn':'ok')+'" data-out="hbadge">'+(calc(b).warns.length?'មិនទាន់បំពេញរួច':'បានបំពេញរួច')+'</span></div><div style="margin-top:4px"><span class="badge pay-badge '+(b.status==='paid'?'ok':'mut')+'" data-act="paid-quick" role="button" aria-label="ប្តូរស្ថានភាពបង់ប្រាក់">'+(b.status==='paid'?'☑ បានបង់':'☐ មិនទាន់បង់')+'</span></div></div><span class="chev" aria-hidden="true">▼</span></button>';
   if(!open)return head+'</article>';
   return head+'<div style="margin-top:6px">'
     +meter('ភ្លើង','kWh','elecPrev','elecCurr','eUse','eRate','eAmt')+(whole?'<div class="mt muted sm">ទឹក៖ ម្ចាស់ផ្ទះបង់ដោយខ្លួនឯង (មិនគិតលុយអ្នកជួល)</div>':meter('ទឹក','m³','waterPrev','waterCurr','wUse','wRate','wAmt'))
@@ -834,6 +835,9 @@ const ACT={
   'bill-toggle':(d,el)=>{const id=el.closest('.bill').dataset.id;openBill=openBill===id?null:id;render();if(openBill){const c=document.querySelector('.bill[data-id="'+id+'"]');if(c)c.scrollIntoView({block:'start'});}},
   'bill-gen':()=>genBills(),
   'inv':(d,el)=>{const id=el.closest('.bill').dataset.id;flushSave(id);openInvoice(id);},
+  'paid-quick':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;
+    if(b.status==='paid'){if(!confirm('ដកការសម្គាល់ «បានបង់» ចេញ?'))return;b.status='unpaid';b.paidDate='';}else{b.status='paid';b.paidDate=todayISO();}
+    flushSave(id);render();toast(b.status==='paid'?'សម្គាល់ថា «បានបង់» ✓':'ដកការសម្គាល់ «បានបង់» ចេញ','ok',1500);},
   'paid':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;b.status=b.status==='paid'?'unpaid':'paid';b.paidDate=b.status==='paid'?todayISO():'';flushSave(id);render();},
   'bill-del':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;confirmBox('លុបវិក្កយបត្រ '+billTitle(b)+' ?',()=>{clearTimeout(pendingSave[id]);delete pendingSave[id];delDoc('bills',id);if(openBill===id)openBill=null;render();});},
   'rates-sync':(d,el)=>{const id=el.closest('.bill').dataset.id,b=S.bills[id];if(!b)return;const st=S.settings,h=S.houses[b.houseId]||{},t=S.tenants[b.tenantId]||{};
